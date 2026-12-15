@@ -705,6 +705,48 @@ from the generic `Ω`/`J`/`P` variables used throughout the rest of this file, s
 genuinely new instantiation of the extension theorem (not a further consequence of an arbitrary
 `ExtensionHyps`). -/
 
+/-- **General fact (not specific to this file's interval application): the preimage of a
+semiring of sets under any function is a semiring of sets.** Used below to transport Mathlib's
+ready-made `IsSetSemiring.Ioc` fact from `ℝ` to `Pt` via `Subtype.val`, rather than re-deriving
+semialgebra closure by hand for a bespoke 4-type interval representation (which is what led to
+the boundary-mismatch gap found while attempting Exercise 2.4.3(a) under that representation —
+see the discussion recorded in the plan file). Preimage commutes with `∩`, `\\`, and arbitrary
+unions for *any* function, with no injectivity needed, which is what makes this transport work
+for free. -/
+theorem MeasureTheory.IsSetSemiring.preimage {α β : Type*} {D : Set (Set β)} (f : α → β)
+    (hD : IsSetSemiring D) :
+    IsSetSemiring {S : Set α | ∃ t ∈ D, S = f ⁻¹' t} := by
+  constructor
+  · exact ⟨∅, hD.empty_mem, (Set.preimage_empty).symm⟩
+  · rintro s ⟨s₀, hs₀, rfl⟩ t ⟨t₀, ht₀, rfl⟩
+    exact ⟨s₀ ∩ t₀, hD.inter_mem s₀ hs₀ t₀ ht₀, (Set.preimage_inter).symm⟩
+  · rintro s ⟨s₀, hs₀, rfl⟩ t ⟨t₀, ht₀, rfl⟩
+    obtain ⟨I₀, hI₀sub, hI₀disj, hI₀eq⟩ := hD.sdiff_eq_sUnion' s₀ hs₀ t₀ ht₀
+    refine ⟨I₀.image (f ⁻¹' ·), ?_, ?_, ?_⟩
+    · intro u hu
+      simp only [Finset.coe_image, Set.mem_image, Finset.mem_coe] at hu
+      obtain ⟨u₀, hu₀, rfl⟩ := hu
+      exact ⟨u₀, hI₀sub hu₀, rfl⟩
+    · intro u hu v hv huv
+      simp only [Finset.coe_image, Set.mem_image, Finset.mem_coe] at hu hv
+      obtain ⟨u₀, hu₀, rfl⟩ := hu
+      obtain ⟨v₀, hv₀, rfl⟩ := hv
+      have hne : u₀ ≠ v₀ := fun h => huv (h ▸ rfl)
+      have hd0 : Disjoint u₀ v₀ := hI₀disj hu₀ hv₀ hne
+      simp only [Function.onFun, id]
+      rw [Set.disjoint_iff_inter_eq_empty] at hd0 ⊢
+      rw [← Set.preimage_inter, hd0, Set.preimage_empty]
+    · rw [← Set.preimage_sdiff, hI₀eq]
+      ext x
+      simp only [Finset.coe_image, Finset.mem_coe, Set.mem_iUnion, Set.mem_preimage,
+        Set.sUnion_eq_biUnion, Set.mem_image]
+      constructor
+      · rintro ⟨i, hi, hx⟩
+        exact ⟨f ⁻¹' i, ⟨i, hi, rfl⟩, hx⟩
+      · rintro ⟨S, ⟨i, hi, hSeq⟩, hx⟩
+        rw [← hSeq] at hx
+        exact ⟨i, hi, hx⟩
+
 namespace UniformMeasure
 
 open unitInterval
@@ -712,24 +754,51 @@ open unitInterval
 /-- The sample space, $`\Omega = [0,1]`$. -/
 abbrev Pt := ↥unitInterval
 
-/-- `S` is the interval with endpoints `a`, `b`: "sandwiched" between the open and closed
-versions. This is exactly equivalent to `S` being one of the four types `Icc, Ico, Ioc, Ioo`
-with those endpoints (the only freedom left, once `(a,b) ⊆ S ⊆ [a,b]` is fixed, is whether
-each of the two boundary points is included), and lets us avoid a 4-way case split in most
-of what follows. -/
-def IsIvl (S : Set Pt) (a b : ℝ) : Prop :=
-  Subtype.val ⁻¹' Set.Ioo a b ⊆ S ∧ S ⊆ Subtype.val ⁻¹' Set.Icc a b
+/-- **The interval $`(a,b]`$, pulled back to `Pt` via the subtype inclusion.** This is a
+*single, consistent* convention — always half-open, right-closed — rather than the earlier
+4-type (`Icc`/`Ico`/`Ioc`/`Ioo`) "sandwich" representation. That representation let the
+openness/closedness at a shared boundary point disagree between two intervals (e.g. `[0,0.6]`
+closed vs. `[0.3,0.6)` half-open both satisfy Exercise 2.4.3(a)'s hypotheses, yet
+`[0,0.6] \ [0.3,0.6) = [0,0.3) ∪ {0.6}` is not an interval at all), which is exactly the gap
+found while formalizing Exercise 2.4.3(a) and documented in the plan file. A uniform convention
+removes that gap outright. Taking `a < 0` recovers the single missing case — `Ivl a b` with
+`a < 0` evaluates to the *closed* interval `[0,b]`, since every point of `Pt` already satisfies
+`a < x`; this is what lets `Set.univ = Ivl (-1) 1` land in the family despite it being closed at
+both ends (`Icc 0 1`), without needing a second interval "kind". -/
+def Ivl (a b : ℝ) : Set Pt := Subtype.val ⁻¹' Set.Ioc a b
 
 /-- **The interval semialgebra $`\mathcal{J}`$** (slide "Application of Extension Theorem:
-Uniform Measure on `[0,1]`"). Verifying this collection is a full semialgebra in general
-(Exercise 2.2.3) is out of scope, matching the plan's scope decision — the slide itself gives
-no proof of this fact either ("it is easy to verify"). -/
-def JIvl : Set (Set Pt) := {S | S = ∅ ∨ ∃ a b, 0 ≤ a ∧ a ≤ b ∧ b ≤ 1 ∧ IsIvl S a b}
+Uniform Measure on `[0,1]`"), now provably a genuine semialgebra (not merely asserted, as
+Exercise 2.2.3 leaves it) — see `isSetSemiring_JIvl` below. -/
+def JIvl : Set (Set Pt) := {S | ∃ a b : ℝ, a ≤ b ∧ S = Ivl a b}
 
-/-- **The length content $`\mathbf{P}`$.** Defined uniformly via `sInf`/`sSup` of the
-real-valued image of `S`, so that it doesn't need to case on which of the 4 interval types `S`
-happens to be: for any of `Icc a b`, `Ico a b`, `Ioc a b`, `Ioo a b`, this formula evaluates to
-`b - a`, exactly the slide's $`\mathbf{P}(I) = $ the length of $`I`$. -/
+theorem JIvl_eq_preimage :
+    JIvl = {S : Set Pt | ∃ t ∈ {s : Set ℝ | ∃ u v, u ≤ v ∧ s = Set.Ioc u v}, S = Subtype.val ⁻¹' t} := by
+  ext S
+  constructor
+  · rintro ⟨a, b, hab, rfl⟩
+    exact ⟨Set.Ioc a b, ⟨a, b, hab, rfl⟩, rfl⟩
+  · rintro ⟨t, ⟨a, b, hab, rfl⟩, rfl⟩
+    exact ⟨a, b, hab, rfl⟩
+
+/-- **`JIvl` is a semiring of sets** — reusing Mathlib's ready `IsSetSemiring.Ioc` fact on `ℝ`
+wholesale via `IsSetSemiring.preimage`, rather than re-deriving the 4-type combinatorics of
+Exercise 2.2.3 (out of scope) by hand. This is the payoff of the single-convention redesign:
+the semialgebra property that used to need an unproven assumption is now a two-line proof. -/
+theorem isSetSemiring_JIvl : IsSetSemiring JIvl := by
+  rw [JIvl_eq_preimage]
+  exact IsSetSemiring.Ioc.preimage Subtype.val
+
+/-- `Set.univ ∈ JIvl`, via the `a < 0` ("closed at the very bottom") case described in `Ivl`'s
+docstring. Combined with `isSetSemiring_JIvl`, this gives the full `IsSemialgebra JIvl`. -/
+theorem JIvl_univ_mem : (Set.univ : Set Pt) ∈ JIvl := by
+  refine ⟨-1, 1, by norm_num, ?_⟩
+  ext x
+  simp only [Ivl, Set.mem_univ, true_iff, Set.mem_preimage, Set.mem_Ioc]
+  exact ⟨by linarith [x.2.1], x.2.2⟩
+
+/-- **The length content $`\mathbf{P}`$.** Defined via `sInf`/`sSup` of the real-valued image
+of `S`, matching the slide's $`\mathbf{P}(I) = $ the length of $`I`$. -/
 noncomputable def PIvl (S : Set Pt) : ℝ≥0∞ :=
   if S = ∅ then 0 else ENNReal.ofReal (sSup (Subtype.val '' S) - sInf (Subtype.val '' S))
 
@@ -745,30 +814,27 @@ theorem PIvl_univ : PIvl (Set.univ : Set Pt) = 1 := by
   rw [himg, csSup_Icc (by norm_num), csInf_Icc (by norm_num)]
   norm_num
 
-/-- **Endpoint determination.** A nondegenerate interval's `sInf`/`sSup` are exactly its
-declared endpoints, regardless of which of the 4 open/closed-at-each-end types it is — the
-fact that lets the rest of the development avoid a case split on interval type. -/
-theorem PIvl_endpoints {S : Set Pt} {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) (hb : b ≤ 1)
-    (hS : IsIvl S a b) :
-    sInf (Subtype.val '' S) = a ∧ sSup (Subtype.val '' S) = b := by
-  obtain ⟨hsub1, hsub2⟩ := hS
+/-- **Endpoint determination**, for the common case of both endpoints already in `[0,1]`
+(all that's needed below): a nondegenerate `Ivl a b`'s `sInf`/`sSup` are exactly `a`, `b`. -/
+theorem PIvl_endpoints {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) (hb : b ≤ 1) :
+    sInf (Subtype.val '' (Ivl a b)) = a ∧ sSup (Subtype.val '' (Ivl a b)) = b := by
   have hne : (Set.Ioo a b : Set ℝ).Nonempty := nonempty_Ioo.mpr hab
-  have hval_sub1 : Set.Ioo a b ⊆ Subtype.val '' S := by
+  have hval_sub1 : Set.Ioo a b ⊆ Subtype.val '' (Ivl a b) := by
     intro y hy
     have hymem : y ∈ Set.Icc (0:ℝ) 1 := ⟨by linarith [hy.1, ha], by linarith [hy.2, hb]⟩
-    exact ⟨⟨y, hymem⟩, hsub1 hy, rfl⟩
-  have hval_sub2 : Subtype.val '' S ⊆ Set.Icc a b := by
+    exact ⟨⟨y, hymem⟩, ⟨hy.1, hy.2.le⟩, rfl⟩
+  have hval_sub2 : Subtype.val '' (Ivl a b) ⊆ Set.Icc a b := by
     rintro y ⟨z, hz, rfl⟩
-    exact hsub2 hz
-  have hbdd : BddAbove (Subtype.val '' S) := ⟨b, fun y hy => (hval_sub2 hy).2⟩
-  have hbdd' : BddBelow (Subtype.val '' S) := ⟨a, fun y hy => (hval_sub2 hy).1⟩
-  have hiInf : sInf (Set.Icc a b) ≤ sInf (Subtype.val '' S) :=
+    exact ⟨hz.1.le, hz.2⟩
+  have hbdd : BddAbove (Subtype.val '' (Ivl a b)) := ⟨b, fun y hy => (hval_sub2 hy).2⟩
+  have hbdd' : BddBelow (Subtype.val '' (Ivl a b)) := ⟨a, fun y hy => (hval_sub2 hy).1⟩
+  have hiInf : sInf (Set.Icc a b) ≤ sInf (Subtype.val '' (Ivl a b)) :=
     csInf_le_csInf bddBelow_Icc ⟨_, hval_sub1 hne.some_mem⟩ hval_sub2
-  have hiInf2 : sInf (Subtype.val '' S) ≤ sInf (Set.Ioo a b) :=
+  have hiInf2 : sInf (Subtype.val '' (Ivl a b)) ≤ sInf (Set.Ioo a b) :=
     csInf_le_csInf hbdd' hne hval_sub1
-  have hiSup : sSup (Set.Ioo a b) ≤ sSup (Subtype.val '' S) :=
+  have hiSup : sSup (Set.Ioo a b) ≤ sSup (Subtype.val '' (Ivl a b)) :=
     csSup_le_csSup hbdd hne hval_sub1
-  have hiSup2 : sSup (Subtype.val '' S) ≤ sSup (Set.Icc a b) :=
+  have hiSup2 : sSup (Subtype.val '' (Ivl a b)) ≤ sSup (Set.Icc a b) :=
     csSup_le_csSup bddAbove_Icc ⟨_, hval_sub1 hne.some_mem⟩ hval_sub2
   rw [csInf_Icc hab.le] at hiInf
   rw [csInf_Ioo hab] at hiInf2
@@ -776,52 +842,23 @@ theorem PIvl_endpoints {S : Set Pt} {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) (hb
   rw [csSup_Icc hab.le] at hiSup2
   exact ⟨le_antisymm hiInf2 hiInf, le_antisymm hiSup2 hiSup⟩
 
-/-- Generalizes `PIvl_endpoints` to also cover the degenerate `a = b` case (where `S` must be
-`∅` or a singleton), giving a single uniform length formula covering all of `Icc, Ico, Ioc,
-Ioo` without a case split. -/
-theorem PIvl_eq_ofReal_sub {S : Set Pt} {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1)
-    (hS : IsIvl S a b) : PIvl S = ENNReal.ofReal (b - a) := by
+/-- Generalizes `PIvl_endpoints` to also cover the degenerate `a = b` case (where `Ivl a b` is
+`∅`), giving a single uniform length formula for `0 ≤ a ≤ b ≤ 1`. -/
+theorem PIvl_eq_ofReal_sub {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :
+    PIvl (Ivl a b) = ENNReal.ofReal (b - a) := by
   rcases hab.lt_or_eq with hlt | heq
-  · have hSne : S.Nonempty := by
+  · have hSne : (Ivl a b).Nonempty := by
       obtain ⟨x, hx⟩ := nonempty_Ioo.mpr hlt
       have hxmem : x ∈ Set.Icc (0:ℝ) 1 := ⟨by linarith [hx.1, ha], by linarith [hx.2, hb]⟩
-      exact ⟨⟨x, hxmem⟩, hS.1 hx⟩
-    have hne : S ≠ ∅ := hSne.ne_empty
-    obtain ⟨hi, hs⟩ := PIvl_endpoints ha hlt hb hS
+      exact ⟨⟨x, hxmem⟩, ⟨hx.1, hx.2.le⟩⟩
+    have hne : Ivl a b ≠ ∅ := hSne.ne_empty
+    obtain ⟨hi, hs⟩ := PIvl_endpoints ha hlt hb
     rw [PIvl, if_neg hne, hi, hs]
   · subst heq
-    have : S = ∅ ∨ S = Subtype.val ⁻¹' {a} := by
-      rcases Set.eq_empty_or_nonempty S with h | ⟨x, hx⟩
-      · exact Or.inl h
-      · right
-        have hxa : (x : ℝ) = a := le_antisymm (hS.2 hx).2 (hS.2 hx).1
-        apply Set.eq_of_subset_of_subset
-        · intro y hy
-          have hya : (y:ℝ) = a := le_antisymm (hS.2 hy).2 (hS.2 hy).1
-          exact hya
-        · intro y hy
-          simp only [Set.mem_preimage, Set.mem_singleton_iff] at hy
-          have : y = x := Subtype.ext (hy.trans hxa.symm)
-          rw [this]; exact hx
-    rcases this with h | h
-    · rw [h, PIvl]; simp
-    · rw [h, PIvl]
-      have hne : Subtype.val ⁻¹' ({a} : Set ℝ) ≠ (∅ : Set Pt) := by
-        intro hc
-        have hmemΩ : a ∈ Set.Icc (0:ℝ) 1 := ⟨ha, hb⟩
-        have : (⟨a, hmemΩ⟩ : Pt) ∈ Subtype.val ⁻¹' ({a} : Set ℝ) := by simp
-        rw [hc] at this
-        exact this
-      rw [if_neg hne]
-      have himg : Subtype.val '' (Subtype.val ⁻¹' ({a} : Set ℝ) : Set Pt) = {a} := by
-        apply Set.eq_of_subset_of_subset
-        · rintro y ⟨z, hz, rfl⟩; exact hz
-        · intro y hy
-          have hmemΩ : y ∈ Set.Icc (0:ℝ) 1 := by
-            simp only [Set.mem_singleton_iff] at hy; rw [hy]; exact ⟨ha, hb⟩
-          exact ⟨⟨y, hmemΩ⟩, hy, rfl⟩
-      rw [himg]
-      simp
+    have : Ivl a a = ∅ := by
+      ext x
+      simp [Ivl, Set.mem_Ioc]
+    rw [this, PIvl]; simp
 
 private theorem real_telescoping (e : ℕ → ℝ) (k : ℕ) :
     ∑ i ∈ Finset.range k, (e (i+1) - e i) = e k - e 0 := by
@@ -829,29 +866,23 @@ private theorem real_telescoping (e : ℕ → ℝ) (k : ℕ) :
   | zero => simp
   | succ n ih => rw [Finset.sum_range_succ, ih]; ring
 
-/-- **Finite superadditivity, shown-proof case (slide "Application of Extension Theorem:
-Uniform Measure on [0,1], continued"):** for disjoint intervals forming a chain
-`a₀=e(0)≤e(1)=a₁≤b₁=e(2)≤⋯≤e(k)=b₀`, the sum of lengths telescopes to the length of the whole.
-This mirrors the slide's own displayed computation `∑ P(Iᵢ) = ∑(bᵢ-aᵢ) = b_k - a_1 = b_0 - a_0 =
-P(I_0)` exactly. The slide's *reordering* claim ("we can always reorder these intervals so
-that...") is asserted without its own proof there, and generalizing this lemma to an
-arbitrary (unordered, un-chained) finite disjoint family — i.e. proving the reordering is
-always possible — is additional work beyond what the slide shows, and overlaps with the
-semialgebra-closure combinatorics of Exercise 2.2.3 (already out of scope per the plan). That
-generalization (needed to assemble a complete `ExtensionHyps.finite_superadd` field matching
-its fully generic `Finset`-indexed signature) is flagged here as an open scope question rather
-than attempted unilaterally. -/
+/-- **Finite superadditivity, shown-proof case (Proposition 2.4.2 / slide "Application of
+Extension Theorem: Uniform Measure on [0,1], continued"):** for disjoint intervals forming a
+chain `a₀=e(0)≤e(1)=a₁≤b₁=e(2)≤⋯≤e(k)=b₀`, the sum of lengths telescopes to the length of the
+whole, exactly matching the book's own displayed computation `∑ P(Iⱼ) = ∑(bⱼ-aⱼ) = b_k - a_1 =
+b_0 - a_0 = P(I_0)`. The book's *reordering* claim ("The assumptions imply that by re-ordering,
+we can ensure that...") is asserted without proof there too — this lemma takes the chain as
+already given, matching that level of rigor exactly. -/
 theorem PIvl_telescoping_chain {k : ℕ} (e : ℕ → ℝ) (he0 : 0 ≤ e 0)
-    (hemono : Monotone e) (hek : e k ≤ 1)
-    (Ivl : ℕ → Set Pt) (hIvl : ∀ i < k, IsIvl (Ivl i) (e i) (e (i+1)))
-    (I0 : Set Pt) (hI0 : IsIvl I0 (e 0) (e k)) :
-    PIvl I0 = ∑ i ∈ Finset.range k, PIvl (Ivl i) := by
-  rw [PIvl_eq_ofReal_sub he0 (hemono (Nat.zero_le k)) hek hI0]
-  have hterm : ∀ i ∈ Finset.range k, PIvl (Ivl i) = ENNReal.ofReal (e (i+1) - e i) := by
+    (hemono : Monotone e) (hek : e k ≤ 1) :
+    PIvl (Ivl (e 0) (e k)) = ∑ i ∈ Finset.range k, PIvl (Ivl (e i) (e (i+1))) := by
+  rw [PIvl_eq_ofReal_sub he0 (hemono (Nat.zero_le k)) hek]
+  have hterm : ∀ i ∈ Finset.range k,
+      PIvl (Ivl (e i) (e (i+1))) = ENNReal.ofReal (e (i+1) - e i) := by
     intro i hi
     have hik : i + 1 ≤ k := Finset.mem_range.mp hi
     exact PIvl_eq_ofReal_sub (he0.trans (hemono (Nat.zero_le i))) (hemono (Nat.le_succ i))
-      ((hemono hik).trans hek) (hIvl i (Finset.mem_range.mp hi))
+      ((hemono hik).trans hek)
   rw [Finset.sum_congr rfl hterm,
     ← ENNReal.ofReal_sum_of_nonneg (fun i _ => by
       have := hemono (Nat.le_succ i); linarith),
