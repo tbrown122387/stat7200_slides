@@ -1,0 +1,606 @@
+%\documentclass{beamer}
+\documentclass[handout]{beamer}
+%\usepackage{beamerthemesplit} %// Activate for custom appearance
+\usetheme{Boadilla}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{resizegather}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\newtheorem{Proposition}[theorem]{Proposition}%
+\newcommand{\BP}{\mathbf{P}}
+\newcommand{\BE}{\mathbf{E}}
+\newcommand{\BI}{\mathbf{1}}
+\newcommand{\BV}{\mathbf{Var}}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems}
+\newtcbtheorem[number within=section]{mytheo}{}%
+{colback=green!5,colframe=green!35!black,fonttitle=\bfseries}{th}
+
+\setbeamertemplate{theorems}[numbered]
+
+\title{STAT 7200}
+ \subtitle{Introduction to Advanced Probability \newline Chapter 4: Expected Values}
+\author{Taylor R. Brown}
+\institute{}
+\date{}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\section[Outline]{}
+\frame{\tableofcontents
+``A First Look at Rigorous Probability Theory" (Jeffrey Rosenthal) Sections 4.1--4.4
+}
+
+\subsection{Expectations}
+
+\frame
+{
+  \frametitle{Expectations}
+
+   \begin{itemize}
+
+
+\item<1-> You are already familiar with the concept of expectation from introductory classes. In the next lecture, we will develop the rigorous definition of expected value! 
+                       
+\item<2-> Next lecture's roadmap: 
+\begin{itemize}
+\item define it for *simple* random variables;
+\item define it for nonnegative random variables;
+\item define it for general random variables.
+\end{itemize}
+
+In this process, we will show that the expectation (still) has all the properties that you know and love, such as linearity and the fact that it is order preserving. 
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Expectations and Integrals}
+
+   \begin{itemize}
+
+\item<1-> One key idea behind the rigorous definition of an expectation is:  when we calculate the average of a random variable $X$, rather than summing up (or integrating) the $X(\omega)$ for all $\omega\in \Omega$, we partition the sample space based on the values of $X(\omega)$. Outcomes with similar values of $X(\omega)$ will be grouped together, and we calculate the average of $X(\omega)$ based on such partitions. 
+
+\item<2-> This idea is fundamentally different from standard Riemann integration described in a calculus class. 
+                         
+\item<3-> Here is an illustration: suppose I have a pile of bills with values: \$1, \$5, \$1, \$5, \$100. To calculate the total amount of money in this pile, I can either 
+\begin{enumerate}
+\item proceed in whatever order it's in:  calculate \$1+ \$ 5 + \$1 + \$5 + \$100 (i.e. Riemann)
+\item organize the bills by value: 2  \$1 bills, 2 \$ 5 bills, 1 \$ 100 bills (i.e. Lebesgue)
+\end{enumerate}
+
+\end{itemize}
+}
+
+\section{Foundations of Probability}
+
+\subsubsection{Expectations of Simple Random Variable}
+
+\frame
+{
+  \frametitle{Expectations of Simple Random Variable}
+
+   \begin{itemize}
+
+
+                         \item<1-> Over a probability triple $(\Omega,\mathcal{F}, \BP)$, if we have an indicator random variable $\BI_A$ on $A\in \mathcal{F}$, so that $\BI_A=1$ when $\omega\in A$, and $\BI_A=0$ when $\omega \not \in A$. Then we can define expectation of this indicator random variable as: $\BE(\BI_A)=\BP(A)$.
+                         
+\item<2-> Similarly, we can extend this definition to \textit{simple random variables}. A  random variable $X$ is simple if it only takes a finite number of values. If we list the possible values that $X$ may take as $x_1, x_2,\cdots, x_n$, we should be able to represent $X$ as: $X=\sum_{i=1}^n x_i \BI_{A_i}$, where $A_1, A_2,\cdots, A_n$ forms a partition of $\Omega$. 
+                                                  
+
+\item<3-> Then we define the expectation of simple random variable as: $\BE(X)=\sum_{i=1}^n x_i \BP(A_i)$.
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Property of Expectations: Linearity}
+
+   \begin{itemize}
+
+
+\item<1-> \textbf{Linearity} The expectation of a simple random variable is linear. That is, for two simple random variables $X, Y$ and $a,b \in \mathbf{R}$, we have $\BE(aX+bY)=a\BE(X)+b\BE(Y)$.
+                         
+\item<2-> \textbf{Proof}: Let us denote $X=\sum_{i=1}^n x_i \BI_{A_i}$ and $Y=\sum_{j=1}^m y_j \BI_{B_j}$. Since $\{A_i\}$ forms a partition of $\Omega$, $\{B_i\}$ forms a partition of $\Omega$, $\{A_i\cap B_j\}$ also forms a partition of $\Omega$. Then $aX+bY=\sum_{i=1}^n a x_i \BI_{A_i}+\sum_{j=1}^m b y_j \BI_{B_j}=\sum_{i=1}^n \sum_{j=1}^m  (a x_i+b y_j)  \BI_{A_i \cap B_j}$. 
+                                                  
+\item<3->[-] So 
+\begin{align*}
+\BE(aX+bY)& =\sum_{i=1}^n \sum_{j=1}^m  (a x_i+b y_j)  \BP(A_i \cap B_j) \\ & =\sum_{i=1}^n  a x_i \left[\sum_{j=1}^m \BP(A_i \cap B_j)\right]+ \sum_{j=1}^m  b y_j \left[ \sum_{i=1}^n \BP(A_i \cap B_j) \right] \\ &=\sum_{i=1}^n  a x_i \BP(A_i )+ \sum_{j=1}^m  b y_j \BP(B_j)=a\BE(X)+b\BE(Y)
+\end{align*}
+                                                  
+                             
+                    \end{itemize}
+}
+
+\frame
+{
+\frametitle{Property of Expectations: Others}
+
+\begin{itemize}
+
+\item<1-> \textbf{Consequence of Linearity} By linearity of expectation, for $X=\sum_{i=1}^n x_i \BI_{A_i}$ where $A_1, \cdots A_n$ may not form a partition of $\Omega$, we still have  $\BE(X)=\sum_{i=1}^n x_i \BP(A_i)$.
+                         
+
+\item<2-> \textbf{Order Preserving} The expectation of simple random variable preserves the order, that is, for simple random variables $X, Y$, if $X\leq Y$ for every $\omega$, then we have $\BE(X)\leq \BE(Y)$.
+                         
+\item<3-> \textbf{Proof}: This property is quite obvious since $X\leq Y$ implies $Y-X\geq 0$, then $\BE(Y-X)\geq 0$ and we have $\BE(X)\leq \BE(Y)$.
+                                                                                                                           
+\item<4-> A direct consequence of order preservation is the \textbf{triangle inequality}: since $-|X|\leq X\leq |X|$, we have $|\BE(X)|\leq \BE(|X|)$.     
+                                                          
+
+\item<5-> \textbf{Functions of Simple Random Variables} Suppose $X$ is simple random variable $X=\sum_{i=1}^n x_i \BI_{A_i}$. Given any function $f:\mathbf{R}\rightarrow \mathbf{R}$, $f(X)=\sum_{i=1}^n f(x_i) \BI_{A_i}$ is also a simple random variable and $\BE(f(X))=\sum_{i=1}^n f(x_i) \BP(A_i)$.
+                                                                                                                                 \end{itemize}
+}
+
+\frame
+{
+  \frametitle{Expectation and Independence}
+
+   \begin{itemize}
+
+
+\item<1-> \textbf{Expectation and Independence} If $X, Y$ are simple random variables and $X\bot Y$, then $\BE(XY)=\BE(X)\BE(Y)$.                         
+\item<2-> \textbf{Proof}: Denote $X=\sum_{i=1}^n x_i \BI_{A_i}$ and $Y=\sum_{j=1}^m y_j \BI_{B_j}$, and without loss of generality, suppose $\{x_i\}$ are distinct and $\{y_j\}$ are distinct. 
+                                                  
+\item<3->[-] Since $X\bot Y$, $\BP(X=x_i, Y=y_j)=\BP(X=x_i)\BP(Y=y_j)$, then we have $\BP(A_i\cap B_j)=\BP(A_i)\BP(B_j)$
+                                                                                                    
+\item<4->[-] $XY=\sum_{i=1}^n \sum_{j=1}^m  x_iy_j \BI_{A_i \cap B_j}$ is a simple random variable and   
+\begin{align*}
+\BE(XY)&=\sum_{i=1}^n \sum_{j=1}^m  x_iy_j \BP(A_i \cap B_j) \\ 
+&= \sum_{i=1}^n \sum_{j=1}^m  x_iy_j \BP(A_i)\BP(B_j) \\ 
+&= \left[\sum_{i=1}^n  x_i \BP(A_i )\right] \left[ \sum_{j=1}^m  y_j \BP(B_j) \right]=\BE(X)\BE(Y)
+\end{align*}
+                                                                                                                           
+\end{itemize}
+}
+
+\subsubsection{Expectations of Non-Negative Random Variables}
+
+\frame
+{
+\frametitle{Expectations of Non-Negative Random Variables}
+
+\begin{itemize}
+
+
+\item<1-> For a non-negative random variable $X$, we define its expectation as the supremum of all the expectations of the simple random variables $Y$ not greater than $X$. That is:
+                         
+$$\BE(X)=\sup\{\BE(Y): Y\text{ is simple}, Y\leq X\}$$
+
+
+\begin{figure}[h!]
+  \includegraphics[width=76mm]{RandLintegrals.png}
+  \caption{$Y \leq X$, $X$ is nonnegative, and $Y$ is simple and nonnegative}
+\end{figure}
+
+
+
+
+
+\end{itemize}
+}
+
+\frame
+{
+\frametitle{Expectations of Non-Negative Random Variables}
+
+$$\BE(X)=\sup\{\BE(Y): Y\text{ is simple}, Y\leq X\}$$
+
+
+\begin{itemize}
+
+\item<2->First, this definition does not contradict the definition for simple random variables since $\BE(X)=\sup\{\BE(Y): \text{Y } simple, Y\leq X\}$ if $X$ is simple.
+ 
+\item<3->Second, this definition still preserves orderings: If $X_1$ and $X_2$ are two non-negative random variables so that $X_1\leq X_2$, then $\BE(X_1)\leq \BE(X_2)$. 
+
+\item<4-> Example: $E[X^k] < \infty \implies E[X^{k-1}] < \infty$ because $x^{k-1} \le \max(x^k,1) \le 1 + x^k$
+
+\item<5->Third, the expectation might be infinite. Example: $X(\omega) = \sum_{n=1}^{\infty} 2^n 1(2^{-n} \le \omega < 2^{-(n-1)})$ on $([0,1], \mathcal{F}, \lambda)$
+
+\item<6-> Proving linearity requires another result...
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{The Monotone Convergence Theorem}
+
+\begin{itemize}
+
+\item<1->[]
+\begin{Theorem}[The Monotone Convergence Theorem] 
+If $X_1, X_2, \ldots$ are non-negative random variables such that $\{X_n\} \nearrow X$. Then $X$ is a random variable and $\lim_{n\rightarrow \infty} \BE(X_n)=\BE(X)$. 
+\end{Theorem}
+
+\item<2->[]
+$\{X_n\} \nearrow X$ means $X_1 \le X_2 \le \ldots$ and $\lim_{n \to \infty} X_n(\omega) = X(\omega)$.
+
+\end{itemize}
+
+Proof on next slide...
+}
+
+\frame
+{
+  \frametitle{The Monotone Convergence Theorem}
+
+\begin{itemize}
+
+\item<1->[]
+\begin{Proof} 
+For any real $x$, $\{X \le x\} = \cap_n \{X_n \le x\}$, so the limit of random variables is still a rv. 
+\newline
+
+By order preservation, $\BE[X_n] \le \BE[X]$ for all. Taking the limit yields $\lim_{n \to \infty} \BE[X_n] \le \BE[X]$. The limit exists because it is a monotonic sequence, and it may be infinite.
+\newline
+
+Last, pick $Y = \sum_{i=1}^m y_i 1_{A_i}$ be a simple rv such that $Y \le X$ and such that $\{A_i\}$ partitions $\Omega$. Pick an $0 <\epsilon$, and for each $i$, define $A_{in} = \{\omega \in A_i : X_{n}(\omega) \ge y_i - \epsilon  \}$ (not a partition). Clearly $\{A_{in}\} \nearrow A_i$ for any $i$. For a fixed $n$, $\BE[X_n] \ge  \sum_{i=1}^m (y_i - \epsilon) \BP(A_{in}) = \sum_{i=1}^m y_i \BP(A_{in}) - \epsilon \BP(\cup_{i=1}^m A_{in})$. Taking the limit: $\lim_{n \to \infty} \BE[X_n] \ge \sum_{i=1}^m y_i \BP(A_{i}) - \epsilon$. This is true for any epsilon, and any simple random variable $Y \le X$, and so the result holds.
+
+\end{Proof}
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{The Monotone Convergence Theorem}
+
+You can't always move the limit inside and outside of the expectation operator.
+\newline
+
+Example, on $([0,1],\mathcal{F},\lambda)$ consider $X_n(\omega) = n 1_{(0,n^{-1})}$.
+\newline
+
+% Also, you can replace the condition $\{X_n\} \nearrow X$ with $\{X_n\} \nearrow X$ almost surely.
+}
+
+\frame
+{
+\frametitle{Non-Negative Random Variables as a Limit of Simple Random Variables}
+
+\begin{itemize}
+
+\item<1->[-] Given any non-negative random variable $X$, we will construct a sequence of simple random variable $\Psi_n(X)$, such that the expectation of  $\Psi_n(X)$ would approach the expectation of $X$.
+                         
+\item<2->[-]  To construct $\Psi_n(X)$, for each $n$:
+                          
+\item<2->[-]  If $X\geq n$, $\Psi_n(X)=n$ . 
+                         
+\item<3->[-]  When $X<n$, we divide the region $[0,n)$ evenly into $n 2^n$ intervals.
+\begin{itemize}
+\item For instance, if $n=1$, we will divide $[0,1)$ into $[0,1/2), [1/2,1)$; 
+\item If $n=2$, we divide $[0,2)$ into $[0,1/4), [1/4, 1/2),\cdots, [7/4, 2)$). 
+\end{itemize}
+                         
+\item<4->[-]  If $k/2^n\leq X< (k+1)/2^n$ ($0\leq k\leq n2^n-1$),  $\Psi_n(X)=k/2^n$.                    
+                                
+\item<5-> This definition ensures that 1) $\Psi_n(X)$ is simple, as it only takes at most $n2^n+1$ different values; 2) $\Psi_n(X)\leq X$; 3) $\Psi_n(X)$ forms a sequence of increasing random variables, and 4.) $\Psi_n(x)\rightarrow x$ as $n\rightarrow \infty$. 
+                                                                                                                                 \end{itemize}
+}
+
+\frame
+{
+  \frametitle{Property of Expectations of Non-Negative Random Variables }
+
+   \begin{itemize}
+
+
+                         
+\item<1-> As $\Psi_n(X)\rightarrow X$ as $n\rightarrow \infty$, by the monotone convergence theorem, we have $\lim_{n\rightarrow \infty} \BE(\Psi_n(X))=\BE(X)$. Then we may prove the following properties for non-negative random variables based on the similar properties for simple random variables.
+
+\item<2->  \textbf{Linearity} For non-negative random variables $X, Y$, and $a, b>0$, we have $\BE(aX+bY)=a\BE(X)+b\BE(Y)$.
+
+\item<3->[]\textbf{Proof} We may construct $\Psi_n(X)\rightarrow X$ and $\Psi_n(Y)\rightarrow Y$, then $a\Psi_n(X)+b\Psi_n(Y)$ is an increasing sequence of non-negative random variables that converge to $aX+bY$. By the monotone convergence theorem:
+
+\item<4->[]
+\begin{align*}\BE(aX+bY)& =\lim_{n\rightarrow \infty} \BE (a\Psi_n(X)+b\Psi_n(Y)) \\ 
+& =\lim_{n\rightarrow \infty}[ a\BE(\Psi_n(X))+b\BE(\Psi_n(Y)) ]=a\BE(X)+b\BE(Y)
+\end{align*}
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Property of Expectations of Non-Negative Random Variables }
+
+   \begin{itemize}
+
+
+
+                         
+                                                  \item<1->  \textbf{Expectation and Independence} For non-negative random variables $X\bot Y$, we have $\BE(XY)=\BE(X) \BE(Y)$. ( $\Psi_n(X)$ is a function of $X$, $\Psi_n(Y)$ is a function of $Y$, then if $X\bot Y$, $\Psi_n(X)\bot \Psi_n(Y)$) 
+                                                  
+                                                  
+                                                                           \item<2->\textbf{Proof} We may construct $\Psi_n(X)\rightarrow X$ and $\Psi_n(Y)\rightarrow Y$, then $\Psi_n(X)\Psi_n(Y)$ are an increasing sequence of non-negative random variables that converge to $XY$.  Furthermore, as $\Psi_n(X)$ is a function of $X$, $\Psi_n(Y)$ is a function of $Y$, then if $X\bot Y$, $\Psi_n(X)\bot \Psi_n(Y)$.
+                                                                           
+                                                                           
+                                                                   \item<3->[-]          By the monotone convergence theorem:
+                                                         \begin{align*}\BE(XY)& =\lim_{n\rightarrow \infty} \BE (\Psi_n(X)\Psi_n(Y)) \\ & =\lim_{n\rightarrow \infty}[ \BE(\Psi_n(X)) \BE(\Psi_n(Y)) ]=\BE(X)\BE(Y)\end{align*}
+
+
+                                                  
+                              
+                                                  
+                                 \end{itemize}
+}
+
+\section{Mathematical Background}
+
+\section{Why the Advanced Probability is Hard?}
+
+\section{Probability Triple}
+
+\section{Foundation of Probability}
+
+\subsection{Expectations}
+
+\subsubsection{Expectations of Simple Random Variables}
+
+\frame
+{
+  \frametitle{Expectations of Simple Random Variables}
+
+   \begin{itemize}
+
+
+                         
+\item<1-> A  random variable $X$ is simple if it only takes finite number of values: $X=\sum_{i=1}^n x_i \BI_{A_i}$, where $A_1, A_2,\cdots, A_n$ forms a partition of $\Omega$. 
+
+\item<1-> Then we can define the expectation of simple random variable as:
+                      $\BE(X)=\sum_{i=1}^n x_i \BP(A_i)$.
+
+\item<1-> \textbf{Linearity} For simple random variables $X, Y$, we have $\BE(aX+bY)=a\BE(X)+b\BE(Y)$ $(a,b\in \mathbf{R})$.
+
+\item<1-> \textbf{Order Preserving} For simple random variables $X, Y$, if $X\leq Y$ for every $\omega$, then we have $\BE(X)\leq \BE(Y)$.
+
+
+\item<1-> \textbf{Expectation and Independence} If $X, Y$ are simple random variables and $X\bot Y$, then $\BE(XY)=\BE(X)\BE(Y)$.                         
+
+                             
+\end{itemize}
+}
+
+\subsubsection{Expectation of Non-Negative Random Variable}
+
+\frame
+{
+  \frametitle{Expectation of Non-Negative Random Variable}
+
+   \begin{itemize}
+
+
+\item<1-> For a non-negative random variable $X$, we define its expectation as the supremum of the expectations of all the simple random variables $Y$ not greater than $X$. In other words:
+                         
+                         $$\BE(X)=\sup\{\BE(Y): \text{Y } simple, Y\leq X\}$$
+                         
+\item<1-> Given any non-negative random variable $X$, we can find a sequence of increasing simple random variables $\Psi_n(X)$, so that $\Psi_n(X)\rightarrow X$ as $n\rightarrow \infty$.
+         
+\item<1-> We used this to show that expectations are still order-preserving. 
+
+\item<1-> The monotone convergence theorem gives us a sufficient condition for $\lim_{n}\BE(\Psi_n(X))=\BE(X)$. We can use that to derive linearity and factoring properties for independent random variables.  
+
+                                                                                                                              \end{itemize}
+}
+
+\frame
+{
+\frametitle{The Monotone Convergence Theorem}
+
+Recall the MCT: 
+
+\begin{itemize}
+
+\item<2->[]\begin{Theorem}[The Monotone Convergence Theorem] If $X_1, X_2, \cdots$ are non-negative random variables so that $X_1\leq X_2\leq \cdots $. Suppose that $\lim_{n\rightarrow \infty} X_n(\omega)=X(\omega)$ for each $\omega \in \Omega$, then $X$ is a random variable and $\lim_{n\rightarrow \infty} \BE(X_n)=\BE(X)$. 
+                          
+\end{Theorem}                           
+                                                                                                          
+
+\end{itemize}
+}
+
+\frame
+{
+\frametitle{Property of Expectations of Non-Negative Random Variables }
+
+\begin{itemize}
+
+\item<1-> Last class we showed that expectations are linear for *finite* linear combinations. We can extend this to countable linear combinations:
+                                                  
+\item<1-> \textbf{Countable Linearity} If $X_1, X_2,\cdots \geq 0$, then define $M_n=\sum_{i=1}^n X_i$. We have:
+                             
+                             
+                             
+                              \begin{align*}\BE(\sum_{n=1}^{\infty} X_n )= \BE(\lim_{n\rightarrow \infty} M_n)  =\lim_{n\rightarrow \infty} \BE(M_n)= \lim_{n\rightarrow \infty} \sum_{i=1}^n \BE(X_i)=\sum_{n=1}^{\infty} \BE(X_n)\end{align*}
+                              
+                              
+                                                  
+                                 \end{itemize}
+}
+
+\subsubsection{Expectations of Arbitrary Random Variables}
+
+\frame
+{
+  \frametitle{Expectations of Arbitrary Random Variables}
+
+\begin{itemize}
+
+
+                         
+\item<1-> For any random variable $X$, we may split it into the positive part and the negative part: $X^{+}(\omega) =\max(X(\omega), 0)$, $X^{-}(\omega) =\max(-X(\omega), 0)$, then $X=X^{+}-X^-$, and $X^+, X^-\geq 0$.
+                         
+\item<2-> We can then define the expectation of arbitrary random variables as 
+                                                  
+                                                  $$\BE(X)=\BE(X^+)-\BE(X^-)$$
+                                                                           
+\item<3->  Note that the above expectation is only defined when at least one of  $\BE(X^+), \BE(X^-)$ is finite, if not, the expectation is undefined ( $\infty-\infty$ is undefined).                         
+                              
+\item<4-> \textbf{Order Preserving} For arbitrary random variables $X, Y$ with well defined expectation, if $X\leq Y$ then $\BE(X)\leq \BE(Y)$. (See Exercise 4.3.2)
+
+\item<5-> \textbf{Independence and Expectation} For arbitrary random variables $X, Y$ with finite expectation, if $X\bot Y$ then $\BE(XY)=\BE(X) \BE(Y)$. (See Exercise 4.3.4)
+
+                                          
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Properties of Expectation: Finite Linearity}
+
+   \begin{itemize}
+
+ \item<1-> \textbf{Linearity} $\BE(X+Y)=\BE(X)+\BE(Y)$ for any random variables $X, Y$ with finite expectation.
+  
+   \item<2-> \textbf{Proof:}  
+
+ \item<3->[-] $X + Y = (X+Y)^+ - (X+Y)^- = X^+ - X^- + Y^+ - Y^-$
+ 
+ \item<4->[-] Rearranging: $(X+Y)^+ + X^- + Y^- = (X+Y)^- + X^+ + Y^+ $
+ 
+ \item<5->[-] By linearity of nonnegative random variables: $\BE[(X+Y)^+] + \BE[X^-] + \BE[Y^-] = \BE[(X+Y)^-] + \BE[X^+] + \BE[Y^+] $
+ 
+ 
+ \item<6->[-] Rearranging, we have our result.
+   
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Properties of Expectation: Linearity}
+
+   \begin{itemize}
+
+  \item<1-> [] For arbitrary random variables with finite expectations $X$, $Y$, and for any two real numbers $a,b$, we can show $\BE[aX + bY] = a\BE[X] + b\BE[Y]$.
+  
+  \item<2-> [] From the previous result, it's clear that $\BE[aX+bY] = \BE[aX] + \BE[bY]$. All we need to show is that the nonrandom real numbers can be pulled out of the expectation.
+  
+\item<3-> [] WLOG assume $a < 0$: 
+$\BE[aX] = \BE[(aX)^+] - \BE[(aX)^-] =  
+\BE[-a(X)^-] -  \BE[-a(X)^+] = 
+a\BE[(X)^+]  -a\BE[(X)^-]  = a\BE[X]$. Note that we can only use linearity on nonnegative rvs with positive coefficients!
+
+
+\end{itemize}
+}
+
+\subsubsection{Expectations and Integrals }
+
+\frame
+{
+  \frametitle{Expectations and Integrals}
+
+   \begin{itemize}
+
+   \item<1-> Our previous discussion allow us to define the expectation $\BE(X)$ of any random variable $X$ on probability triple $(\Omega, \mathcal{F}, \BP)$.  The expectation we defined is also called as \textit{Lebesgue integral}, and can be denoted as:
+   
+   $$\BE(X)=\int_{\Omega} X(\omega) \BP(d \omega) $$
+   
+     
+   \item<2-> On the real space $\mathbf{R}$ the expectation or Lebesgue integral can be viewed as a generalization of the usual Riemann integral. 
+   
+   \item<3-> This is the reason why we can calculate the expectations of discrete random variables as the summation with respect to the probability mass function, and the expectations of continuous random variables as Reimann integrals with respect to the probability density functions.  
+   
+   \item<4-> Also, there are examples of random variables that are not Riemann integrable, but are Lebesgue integrable.
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Expectations and Integrals}
+
+Before we get into this, we need to review two properties from the previous chapters, that you might not have shown:
+
+\begin{itemize}
+
+\item<1-> Remark 4.2.3: Since expected values are unchanged if we modify the random variable values on sets of probability $0$, we still have $\lim_{n \to \infty}\BE[X_n] = \BE[X]$ if $\{X_n\} \nearrow X$ almost surely.
+
+\item<2-> Proof: let $A = \{ \omega : \{X_n\} \nearrow X\}$. By the standard MCT: $\lim_{n \to \infty}\BE[X_n1_A] = \BE[X1_A]$. Then $\lim_{n \to \infty}\BE[X_n] = \lim_{n \to \infty}\BE[X_n1_{A}] + \lim_{n \to \infty}\BE[X_n1_{A^c}] = \BE[X1_A] + 0 = \BE[X]$
+
+\item<3-> Remark 3.1.9: "If $(\Omega, \mathcal{F}, \BP)$ is complete, and if $X$ is a random variable, and $Y : \Omega \to \mathbf{R}$ such that $P(X = Y) = 1$, then $Y$ must also be a random variable.
+
+\item<4-> Proof: The only set we are guaranteed is measurable is $\{Y = X\}$. Let $A \in \mathcal{F}$ be arbitrary. Then $\{Y \in A\} = \{Y = X , X \in A\} \cup \{Y \in A, Y \neq X\}$. $\{Y \in A, Y \neq X\}$ is measurable because it is a subset of $\{X \neq Y\}$. $\{Y = X , X \in A\}$ is the intersection of two measurable sets. Therefore $\{Y \in A\}$ is measurable.
+
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Expectations and Riemann Integrals}
+
+   \begin{itemize}
+
+     
+   \item<1->Without loss of generality, let us consider any Riemann integrable function $X(t)$ over $[0,1]$.  We will show that $X$ is a random variable over the uniform measure (Lebesgue measure) $(\Omega, \mathcal{F}, \BP)$ on $\Omega=[0,1]$, and $\BE(X)=\int_{0}^1 X(t) dt$, the Riemann integral. 
+   
+
+   \item<2-> First, recall the definition of Riemann integral $\int_{0}^1 X(t) dt$. For any $\mathbf{s}=(s_0, s_1,\cdots, s_n)$ such that $0=s_0 < s_1 < \cdots < s_n=1$, let step functions $L_{\mathbf{s}} (t)=\inf_{s_{i-1} \le t \le s_i} X(t)$ and $U_{\mathbf{s}} (t)=\sup_{s_{i-1} \le t \le s_i} X(t)$ for $s_{i-1} \le t < s_i$. Then $L_{\mathbf{s}} (t) \leq X(t) \leq U_{\mathbf{s}} (t)$.
+ 
+    \item<3-> Then we may define the lower integral $L$ and upper integral $U$ as:
+    $L=\sup\{\sum_{i} (s_i-s_{i-1}) \inf_{s_{i-1} \le t \le s_i} X(t) \text{ for all } \mathbf{s}\}$, $U=\inf \{\sum_{i} (s_i-s_{i-1}) \sup_{s_{i-1} \le t \le s_i} X(t)\text{ for all } \mathbf{s}\}$
+
+    \item<4-> Since we assume that Riemann integral $\int_{0}^1 X(t) dt$ exists so we have  $L=U=\int_{0}^1 X(t) dt$.
+   
+   
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Expectations and Riemann Integrals}
+
+   \begin{itemize}
+
+    \item<1-> We may also view $L_{\mathbf{s}}$, $U_{\mathbf{s}}$ as simple random variables on $(\Omega, \mathcal{F}, \BP)$: $\BE(L_{\mathbf{s}})=\sum_{i} (s_i-s_{i-1}) \inf_{s_{i-1} \le t \le s_i}$, $\BE(U_{\mathbf{s}})=\sum_{i} (s_i-s_{i-1}) \sup_{s_{i-1} \le t \le s_i} X(t)$. 
+    
+    Lower integral $L=\sup_{\mathbf{s}} \BE(L_{\mathbf{s}})$, and upper integral $U=\inf_{\mathbf{s}} \BE(U_{\mathbf{s}})$
+    
+     
+   \item<2-> As $L=\sup_{\mathbf{s}} \BE(L_{\mathbf{s}})$, for any $n$, we should be able to find a simple random variable $L_n\leq X$, so that $\BE(L_n)\geq L-\frac{1}{n}$. Similarly, we can find simple random variable $U_n \geq X$ so that $\BE(U_n)\leq U+\frac{1}{n}.$
+   
+
+   \item<3-> We then let $A_n=\max (L_1, \cdots, L_n)$, $B_n=\min (U_1, \cdots, U_n)$. It is easy to see that $A_n$ is an increasing sequence of random variables and $B_n$ is a decreasing sequence of random variables. 
+   
+   \item<4-> Since $L_n\leq A_n\leq X\leq B_n \leq U_n$,  we have $L\leq \lim_{n\rightarrow \infty} \BE(A_n)\leq \lim_{n\rightarrow \infty} \BE(B_n)\leq U$. 
+   
+   Thus $\lim_{n\rightarrow \infty} \BE(A_n)=\lim_{n\rightarrow \infty} \BE(B_n)=L=U=\int_{0}^1 X(t) dt.$
+   
+    \item<5-> If we can show that $A_n$ converges to $X$, then $X$ must be a random variable. Furthermore, by the monotone convergence theorem, $\lim_{n\rightarrow \infty} \BE(A_n)=\BE(X)= \int_{0}^1 X(t) dt$.     
+   
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Expectations and Riemann Integrals}
+
+   \begin{itemize}
+
+\item<1-> To see why $A_n$ converges to $X$. Let us denote $S_k=\{\omega: \lim_{n\rightarrow \infty} (B_n-A_n) \ge 1/k\}$. That is, $S_k$ represents the set on which the limit of $B_n$ and $A_n$ differs at least by $1/k$. If we could prove that the probability of $S_k$ equals 0 for all $k$, we can then conclude that the set on which the limit of $B_n$ and $A_n$ differs has probability 0. But since $A_n\leq X\leq B_n$, we can conclude that both $A_n$ and $B_n$ should converges to $X$ with probability 1. 
+    
+         
+\item<2-> As $0=\lim_{n\rightarrow \infty} \BE(B_n-A_n) \geq \frac{1}{k}\BP(S_k)$. So $\BP(S_k)=0$. 
+   
+      \item<3-> Then $\BP(\lim_{n\rightarrow \infty} A_n< X) \leq \BP(\lim_{n\rightarrow \infty} A_n< \lim_{n\rightarrow \infty} B_n ) \leq \BP(\bigcup_k S_k) \leq \sum_k\BP(S_k)=0$. So $\{A_n\} \nearrow X$ almost surely.
+         
+         
+            
+      \item<4-> \textbf{Conclusion:}   Any Riemann integrable function $X(t)$ over $[0,1]$ is also a random variable over the uniform measure (Lebesgue measure) $(\Omega, \mathcal{F}, \BP)$ on $\Omega=[0,1]$, and $\BE(X)=\int_{0}^1 X(t) dt$.        
+
+
+\end{itemize}
+}
+
+\end{document}

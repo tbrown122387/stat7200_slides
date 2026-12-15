@@ -1,0 +1,1181 @@
+%\documentclass{beamer}
+\documentclass[handout]{beamer}
+%\usepackage{beamerthemesplit} %// Activate for custom appearance
+\usetheme{Boadilla}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{resizegather}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\newtheorem{Proposition}[theorem]{Proposition}%
+\newcommand{\BP}{\mathbf{P}}
+\newcommand{\BE}{\mathbf{E}}
+\newcommand{\BI}{\mathbf{1}}
+\newcommand{\BV}{\mathbf{Var}}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems}
+\newtcbtheorem[number within=section]{mytheo}{}%
+{colback=green!5,colframe=green!35!black,fonttitle=\bfseries}{th}
+
+\setbeamertemplate{theorems}[numbered]
+
+\title{STAT 7200}
+ \subtitle{Introduction to Advanced Probability \newline Chapter 11: Characteristic Functions}
+\author{Taylor R. Brown}
+\institute{}
+\date{}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\section[Outline]{}
+\frame{\tableofcontents
+``A First Look at Rigorous Probability Theory" (Jeffrey Rosenthal) Sections 11.1--11.4
+}
+
+\subsection{Characteristic Functions}
+
+\frame
+{
+  \frametitle{Characteristic Function: Definition and Properties} 
+
+   \begin{itemize}
+          
+                     
+                     \item<1-> \textbf{Characteristic Function} of a random variable $X$ is defined as:
+                     
+                     $$\phi_X(t)=\BE(e^{itX})=\BE[cos(tX)]+i\BE[sin(tX)], \ \ \ \ t\in \mathbf{R}$$
+                     
+                     \item<2-> Unlike moment generating function, characteristic function is always finite for any $t\in \mathbf{R}$, since: 
+                     
+                     $$|e^{itX}|= 1$$
+                     
+                     \item<3-> Similar to the moment generating function, we can use the derivative of characteristic function to find the moment:
+                     
+                     $$\phi_X^{(k)}(0)=i^k\BE(X^k),\ \ \ \text{  if  } \BE(|X^k|)<\infty$$.
+                     
+                     \item<4>[-]\textbf{Remark:} If the moment generating function is finite in an interval around 0, then all the moments are finite. However, the knowledge on characteristic function (which is always finite) does not guarantee the existence of moment of any order. 
+
+                                                                                                   
+                                               \end{itemize}
+}
+
+\frame
+{
+  \frametitle{Characteristic Function: A Uniformly Continuous Function} 
+
+   \begin{itemize}
+          
+                     
+                                          \item<1-> \textbf{Continuous Function} A function $f(x)$ is continuous on set $A$ if for any $\varepsilon>0$, $x\in A$, there is a $\delta>0$ that depends on both $\varepsilon$ and $x$, so that for any $|h|<\delta$, $|f(x+h)-f(x)|<\varepsilon$.
+
+
+                     \item<2-> \textbf{Uniformly Continuous Function} A function $f(x)$ is {\bf uniformly continuous} on $A$ if for any $\varepsilon>0$, there is a $\delta>0$ that only depends on $\varepsilon$, so that for any $x\in A$, and for any $|h|<\delta$, $|f(x+h)-f(x)|<\varepsilon.$
+                     
+                         \item<4-> \textbf{Example (1): }  $f(x)=x$ on $\mathbf{R}$ is uniformly continuous, as $|f(x+h)-f(x)|=|h|$ does not depend on $x$. 
+                         
+                     
+                     \item<3-> \textbf{Example (2):}  $f(x)=\frac{1}{x}$ on $(0, \infty)$ is continuous but not uniformly continuous. 
+                     $$|f(x+h)-f(x)|=|\frac{1}{x+h}-\frac{1}{x}|=|\frac{h}{x(x+h)}|$$
+                     
+                     \item<4->[-] If $f(x)=\frac{1}{x}$ is uniformly continuous, let us choose $\varepsilon=1$, then there must be a $\delta$ that does not depend on $x$, so that as long as $|h|<\delta$, $|\frac{h}{x(x+h)}|<1$ for all $x>0$. However, for $0<h<1/2$, we can always let $x=h$, and $|\frac{h}{x(x+h)}|=|\frac{1}{2h}|>1$, a contradiction. 
+                     
+                     
+                                                                                                   
+                                               \end{itemize}
+}
+
+\frame
+{
+  \frametitle{Characteristic Function: A Uniformly Continuous Function} 
+
+   \begin{itemize}
+                     
+	\item<1-> \textbf{Example (2):}  $f(x)=\frac{1}{x}$ on $(0, \infty)$ is continuous but not uniformly continuous. 
+
+
+	\item<2-> \textbf{Example (3):}  $f(x)=\frac{1}{x}$ on $[1, \infty)$ is uniformly continuous: 
+                     
+	\item<3->  $|f(x+h)-f(x)|=|\frac{1}{x+h}-\frac{1}{x}|=|\frac{h}{x(x+h)}| \le |h/1+h|$                                                                
+                                               \end{itemize}
+}
+
+\frame
+{
+  \frametitle{Characteristic Function : A Uniformly Continuous Function} 
+
+   \begin{itemize}
+          
+\item<1->[] \begin{Proposition} Characteristic function is a uniformly continuous function on $\mathbf{R}$. \end{Proposition}
+                                          
+\item<2-> \textbf{Proof:} Denote the distribution of random variable $X$ as $\mu$:
+\begin{align*}
+|\phi_X(t+h)-\phi_X(t)| & =|\int (e^{i(t+h)x}-e^{itx})\mu(dx)| \\ 
+& \leq \int |e^{i(t+h)x}-e^{itx} | \mu(dx) \\
+&=  \int |e^{itx}| |e^{ihx}-1 | \mu(dx) =\int  |e^{ihx}-1 | \mu(dx),
+\end{align*}                    
+
+\noindent which does not depend on $t$. 
+
+\item<3-> [-] Furthermore, as $| e^{ihx}-1 | \leq 2$, by  dominated convergence theorem: 
+$$\lim_{h\rightarrow 0} \int | e^{ihx}-1 | \mu(dx) =\int ( \lim_{h\rightarrow 0} |e^{ihx}-1 |) \mu(dx)=0.$$
+                                        \noindent So $\phi_X(t)$ is a  uniformly continuous function on $\mathbf{R}$.
+                                               \end{itemize}
+}
+
+\section{(Levy's) Continuity Theorem}
+
+\frame
+{
+  \frametitle{(Levy's) Continuity Theorem} 
+
+ \begin{itemize}
+ 
+\item<1->[] \begin{Theorem}[The Continuity Theorem (11.1.14)] Let $\mu, \mu_1, \mu_2,\ldots$  be probability measures with characteristic functions $\phi, \phi_1, \phi_2,\ldots$. Then $\mu_n$ converges weakly to $\mu$ if and only if $\phi_n(t)\rightarrow \phi(t)$ for all $t \in \mathbf{R}$.  That is, the weak convergence is equivalent to the pointwise convergence of characteristic functions. \end{Theorem}
+
+\item<2-> \textbf{Proof:} \textit{(1) Weak convergence implies pointwise convergence of characteristic functions:}
+\item<3->[-] Since $cos(x)$ and $sin(x)$ are both bounded and continuous functions, then for any $t\in \mathbf{R}:$
+\begin{align*}
+\phi_n(t)& =\int cos(tx) \mu_n(dx)+i \int sin(tx)\mu_n dx \\
+&\rightarrow \int cos(tx) \mu (dx)+i \int sin(tx) \mu(dx)=\phi(t),
+\end{align*}
+
+\noindent by the definition of weak convergence. 
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Continuity Theorem: Pointwise Convergence of Characteristic Function Implies Weak Convergence} 
+
+ \begin{itemize}
+ 
+ \item<1-> \textbf{Proof:} (2) On the other hand, if we have $\phi_n(t)\rightarrow \phi(t)$ for all $t \in \mathbf{R}$, we do not even know if the limit of $\{\mu_n\}$ exists or not. 
+ 
+ \item<2-> We will need several theorems, lemmas and corollaries to show that this is indeed true. Many of these will need their own results to prove them.
+ 
+% \item<2->[-] Now suppose that a subsequence $\{\mu_{n_k}\}$ converges weakly to a measure $\nu$,  then by part (1), $\phi_{n_k}(t)\rightarrow \phi_{\nu}(t)$ for all $t$, which suggests  
+% $\phi_{\nu}(t)= \phi(t)$. Does this result imply $\nu=\mu$?
+% 
+% \item<3>[Q1:]  \textbf{Does a characteristic function uniquely determine a probability measure?} 
+% 
+% \item<4-> [-] A "yes" answer to question 1 implies that, if a subsequence of $\{\mu_n\}$ converges weakly to a probability measure, then this limit must be $\mu$. In this sense, $\mu$ is the only possible weak limit of $\{\mu_n\}$. So to establish $\mu_n$ converges weakly to $\mu$, we need to answer the second question: 
+% 
+%  \item<5>[Q2:] \textbf{Under what condition, if $\mu$ is the only possible weak limit of a sequence of probability measures, this sequence of probability measures must converge weakly to  $\mu$?} (Answer: $\{\mu_n\}$ must be ``tight".)
+% 
+ 
+ 
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Fourier Inversion Theorem} 
+
+ \begin{itemize}
+ 
+  \item<1->[] \begin{Theorem}[Fourier Inversion Theorem (11.1.1)] Let $\mu$ be a Borel probability measure on $\mathbf{R}$ with characteristic function $\phi(t)=\int e^{itx} \mu(dx)$. Then for $a<b$ and $\mu(\{a\})=\mu(\{b\})=0$:
+  
+  $$\mu([a,b])=\lim_{T\rightarrow \infty} \frac{1}{2\pi} \int_{-T}^T \frac{e^{-ita}-e^{-itb}}{it} \phi(t) dt.$$
+  
+   \end{Theorem}
+  
+ 
+ \item<2-> \textbf{Remark 1:} We'll prove this with two Lemmas.
+ 
+ \item<3-> \textbf{Remark 2:} The number of intervals $[a,b]$ with $\mu(\{a\}) \neq 0 $ or $\mu(\{b\})\neq 0$ is at most countable because the set $\{x:\mu(\{x\})>0\}$ is at most countable. That's from the previous lecture.  
+ 
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{First Lemma to prove Fourier Inversion Theorem} 
+
+ \begin{itemize}
+ 
+  \item<1->[] \begin{Theorem}[Lemma 11.1.2] 
+  For $T \ge 0$ and $a < b$
+  	$$\int_{\mathbf{R}} \int_{-T}^T \left| \frac{ e^{-ita} - e^{-itb} }{it} e^{itx} \right| dt \mu(dx) \le 2T(b-a) < \infty.$$
+   \end{Theorem}
+  
+ 
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{First Lemma to prove Fourier Inversion Theorem} 
+
+\begin{align*}
+\left| \frac{ e^{-ita} - e^{-itb} }{it} e^{itx} \right| &= \left| \frac{ e^{-ita} - e^{-itb} }{it}  \right||e^{itx}| \\
+&= \left| \int_a^b e^{itr} dr  \right| \\
+&\le  \int_a^b |e^{itr}| dr  \\
+&= b-a 
+\end{align*}
+
+So
+$$
+\int_{\mathbf{R}} \int_{-T}^T \left| \frac{ e^{-ita} - e^{-itb} }{it} e^{itx} \right| dt \mu(dx) \le \int_{\mathbf{R}} \int_{-T}^T (b-a) dt \mu(dx) = 2T(b-a)
+$$
+
+}
+
+\frame
+{
+  \frametitle{Second Lemma to prove Fourier Inversion Theorem} 
+
+ \begin{itemize}
+ 
+  \item<1->[] \begin{Theorem}[Lemma 11.1.3] 
+	For $T \ge 0$ and $\theta \in \mathbf{R}$
+	$$
+	\lim_{T \to \infty}\int_{-T}^T \frac{\sin(\theta t)}{t}dt = \pi \text{sign}(\theta)
+	$$
+	where $\text{sign}(\theta)$ is either $1$, $-1$ or $0$ depending on whether $\theta$ is positive, negative or $0$, respectively.
+   \end{Theorem}
+  
+We're omitting the proof because it's elementary integration, but it's fun and involves a lot of cool stuff (e.g. the sinc function, integration by parts, u-substitution, different trigonometric properties, etc.) so you should try it. It's also in the book.
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Fourier Inversion Theorem: Proof} 
+
+WTS: $$\mu([a,b])=\lim_{T\rightarrow \infty} \frac{1}{2\pi} \int_{-T}^T \frac{e^{-ita}-e^{-itb}}{it} \phi(t) dt$$
+
+\begin{align*}
+&\frac{1}{2\pi} \int_{-T}^T \frac{e^{-ita}-e^{-itb}}{it} \phi(t) dt \\
+&= \frac{1}{2\pi} \int_{-T}^T \frac{e^{-ita}-e^{-itb}}{it} \left( \int_{\mathbf{R}} e^{itx} \mu(dx)  \right) dt  \\
+&= \frac{1}{2\pi} \int_{\mathbf{R}} \int_{-T}^T \frac{ e^{it(x-a)}-  e^{it(x-b)}  }{it} dt  \mu(dx) \tag{Fubini and first Lemma}\\ 
+&= \frac{1}{2\pi} \int_{\mathbf{R}} \int_{-T}^T \frac{ i\sin(t(x-a))- i \sin( t(x-b))  }{it} dt  \mu(dx)  
+\end{align*}  
+}
+
+\frame
+{
+  \frametitle{Fourier Inversion Theorem: Proof (continued) } 
+Taking $T \to \infty$:
+\begin{align*}
+& \lim_{T \to \infty} \frac{1}{2\pi} \int_{-T}^T \frac{e^{-ita}-e^{-itb}}{it} \phi(t) dt \\
+&= \lim_{T \to \infty}\frac{1}{2\pi} \int_{\mathbf{R}} \int_{-T}^T \frac{ \sin(t(x-a))-  \sin( t(x-b))  }{t} dt  \mu(dx)  \\
+&= \frac{1}{2\pi}   \int_{\mathbf{R}} \lim_{T \to \infty} \int_{-T}^T \frac{ \sin(t(x-a))-  \sin( t(x-b))  }{t} dt  \mu(dx)  \tag{DCT} \\
+&= \frac{1}{2\pi}   \int_{\mathbf{R}} \pi\left[\text{sign}(x-a) - \text{sign}(x-b) \right]  \mu(dx)  \tag{Lemma 2} \\
+&= \mu((a,b)) + \frac{1}{2} \mu(\{a\}) + \frac{1}{2}\mu(\{b\}) \\
+&=\mu([a,b])
+\end{align*}  
+where the last equality follows because $\mu(\{a\})=\mu(\{b\})=0$.	
+
+}
+
+\frame
+{
+  \frametitle{Fourier Uniqueness Theorem: Characteristic Function Determines Distribution} 
+
+ \begin{itemize}
+ 
+  \item<1->[] \begin{Theorem}[Fourier Uniqueness Theorem] Let $X, Y$ be random variables. Then $\phi_X(t)=\phi_Y(t)$ if and only if $\mathcal{L}(X)=\mathcal{L} (Y)$.   
+   \end{Theorem}
+  
+  \item<2->\textbf{Proof:} The ``if" part is trivial. For the ``only if'' part, to show $\mathcal{L}(X)=\mathcal{L} (Y)$, we only need to show $\BP(X\in I)=\BP(Y\in I)$ for all intervals in $\mathbf{R}$ (uniqueness of extension Prop. 2.5.8). 
+  
+  \item<3->[-] By Fourier Inversion theorem, $\BP(X\in [a,b])=\BP(Y\in [a,b])$ whenever $a<b$ and $\BP(X=a)=\BP(X=b)=\BP(Y=a)=\BP(Y=b)=0$. 
+  \item<4->[-] For any interval $I$, we can always find a sequence of closed intervals $\{[a_i, b_i]\}$ that satisfy the above conditions, and $[a_i,b_i]\rightarrow I$. Thus, we can apply the continuity of probability to show that $\BP(X\in I)=\BP(Y\in I)$.
+  
+  \end{itemize}
+}
+
+\frame
+{
+\frametitle{Helly Selection Principle} 
+
+\begin{Theorem}[Helly Selection Principle] 
+Let $\{F_n\}$ be a sequence of cdfs, each corresponding with a measure $\mu_n$. Then there exists a subsequence $F_{n_k}$, and a non-decreasing, right-continuous $0 \le F \le 1$, such that $F_{n_k}(x) \to F(x)$ for each $x \in \mathbf{R}$ that is a continuity point of $F$.
+\end{Theorem}
+
+Proof: a lot of Bolzano-Weierstrass.
+\newline
+
+Also, $F$ is not necessarily a cdf.
+}
+
+\frame
+{
+\frametitle{Helly Selection Principle: proof} 
+
+List out rationals $\mathbf{Q} = \{q_1, q_2,\ldots\}$. Note that $0 \le F_n(q_1) \le 1$ for all $n$. By Bolzano-Weirstrass, there exists a subsequence $l_k^{(1)}$ such that $\lim_k F_{l_k^{(1)} }(q_1)$ exists. Then there exists a subsequence of that subsequence, call it $l_k^{(2)}$, such that $\lim_k F_{l_k^{(2)} }(q_2)$ exists. Because it is a subsequence of the first one, we also have that $\lim_k F_{l_k^{(2)} }(q_1)$ exists. We can do this for each $m \in \mathbf{N}$. For each $\{l_{k}^{(m)} \}$, we have $\lim_k F_{l_k^{(m)} }(q_j)$ exists for all $0 < j \le m$.
+\newline
+
+Now define $n_k = l_k^{(k)}$. These are the diagonals. However, note that all these subsequences are nested, so for any $k$, 
+\begin{itemize}
+\item $\{n_k, n_{k+1}, \ldots\} \subseteq \{l^{(k)}_{k}, l^{(k)}_{k+1},\ldots\}  $ 
+\item $\{n_{k+1}, n_{k+2}, \ldots\} \subseteq \{l^{(k+1)}_{k+1}, l^{(k+1)}_{k+2},\ldots\}  $, etc. 
+\end{itemize}
+
+These ensure that $\lim_k F_{n_k}(q) := G(q)$ exists for each $q \in \mathbf{Q}$. $G$ is also clearly non-decreasing as well.
+
+}
+
+\frame
+{
+\frametitle{Helly Selection Principle:proof} 
+
+For each rational $q$, $F_{n_k}(q) \to  G(q)$. $G$ is defined on the rationals, only. Now we define 
+$$
+F(x) = \inf\{ G(q) : q > x, q \in \mathbf{Q} \}
+$$
+which is defined on the reals. It has a few properties that we'll need:
+
+\begin{itemize}
+\item $F$ is non-decreasing
+\item $0 \le F \le 1$
+\item $F$ is right-continuous,and
+\item $F(q) \ge G(q)$ for all $q \in \mathbf{Q}$
+\end{itemize}
+
+Next, we'll show that, for any continuity point of $F$, call it $x \in \mathbf{R}$, we have $F_{n_k}(x) \to F(x)$ as $k \to \infty$. Pick any $\varepsilon > 0$, then pick $r,u,s \in \mathbf{Q}$ such that $r < u < x < s$ and $F(s) - F(r) < \varepsilon$.
+
+\begin{align*}
+F(x) - \varepsilon &\le F(r) \\
+&= \inf\{ G(q) : q > r\} \\
+&= \inf\{ \lim_{k} F_{n_k}(q) : q > r\} 
+\end{align*}
+}
+
+\frame
+{
+\frametitle{Helly Selection Principle:proof} 
+
+
+\begin{align*}
+F(x) - \varepsilon &\le \inf_{q > r} \liminf_{k} F_{n_k}(q) \\
+&\le \liminf_{k} F_{n_k}(u) \tag{$u > r$} \\
+&\le \liminf_{k} F_{n_k}(x) \tag{$x > u$ } \\
+&\le \limsup_{k} F_{n_k}(x)  \\
+&\le \limsup_{k} F_{n_k}(s) \tag{$s > x$ } \\
+&= G(s) \\
+&\le F(s) \\
+&\le F(x) + \varepsilon 
+\end{align*}
+QED
+}
+
+\frame
+{
+ \frametitle{Tightness of Measure}
+
+\begin{itemize}
+\item<1-> For a sequence of cdfs $F_{n}$, there exists a convergent subsequence. However, the limit, $F$, isn't necessarily a cdf. $\lim_{x \to \infty} F(x) < 1$, for example. 
+
+\item<2-> We need to introduce the concept of tightness.
+
+\item<3-> \textbf{Tightness of Measure} A collection of probability measure $\{\mu_n\}$ on $\mathbf{R}$ is \textbf{tight} if for all $\varepsilon>0$, there are $a<b$ with $\mu_n([a,b]) \geq 1-\varepsilon$ for all $n$. (Probability mass does not ``escape of infinity").
+
+\item<4-> \textbf{Example:} 1) $\{N(0, \frac{1}{n})\}$ is tight. 2) $\{N(0, n)\}$ is not tight.
+
+\item<5-> \textbf{Property:} Any subsequence of a tight sequence is tight.  \end{itemize}
+}
+
+\frame
+{
+  \frametitle{Tightness of Measure: Three More Results }
+
+\begin{theorem}[11.1.10]
+ If $\{\mu_n\}$ is a tight sequence of prob. measures, then there exists a subsequence $\{\mu_{n_k}\}$ and a probability measure $\mu$ such that $\mu_{n_k}$ converges weakly to $\mu$. 
+ \end{theorem}
+ 
+\begin{theorem}[Corollary 11.1.11]
+ Let $\{\mu_n\}$ be a tight sequence of prob. measures on $\mathbf{R}$. Also suppose that, whenever $\mu_{n_k} \Rightarrow \nu$, then $\nu$ is always equal to $\mu$. Then $\mu_n \Rightarrow \mu$.
+ \end{theorem}
+
+\begin{Lemma}[11.1.13]
+ Let $\{\mu_n\}$ be a sequence of probability measures on $\mathbf{R}$, and $\{\phi_n(t)\}$ be the characteristic functions. If there is a function $g$ that is continuous at 0, and $\phi_n(t)\rightarrow g(t)$ for all $|t|<t_0$ ($t_0>0$), then $\{\mu_n\}$ is tight. 
+ \end{Lemma}
+
+Remember our goal is to prove the other direction of Levy's continuity theorem. Let's prove the third one first.
+
+}
+
+\frame
+{
+  \frametitle{Tightness and Characteristic Functions}
+
+ \begin{itemize}
+ 
+ \item<1->[] \begin{Lemma}[11.1.13]
+ Let $\{\mu_n\}$ be a sequence of probability measures on $\mathbf{R}$, and $\{\phi_n(t)\}$ be the characteristic functions. If there is a function $g$ that is continuous at 0, and $\phi_n(t)\rightarrow g(t)$ for all $|t|<t_0$ ($t_0>0$), then $\{\mu_n\}$ is tight. 
+ \end{Lemma}
+ 
+ \item<2-> \textbf{Proof:} 
+ Let $y > 0$
+% We will show that for any $\varepsilon>0$, we can find a particular $y_0$, such that $\mu_n( (-\frac{2}{y_0},\frac{2}{y_0}))>1-\varepsilon$ for all $n$. 
+% \item<3->[-] For this purpose, we will first investigate the following integral:
+\begin{align*} 
+\frac{1}{y} \int_{-y}^{y} [1-\phi_n(t)] dt
+& = \int_{-\infty}^{\infty} \left[ \frac{1}{y} \int_{-y}^{y} (1-e^{itx}) dt \right]\mu_n (dx)  \\
+&= 2 \int_{-\infty}^{\infty} (1-\frac{\sin y x}{y x}) \mu_n (dx)  \\
+&\geq 2\int (1-\frac{1}{|y x|}) \mu_n (dx)  \\ 
+&\geq \int_{|x| > 2/y} 1 \mu_n (dx)  = \mu_n\left( \left\{x: |x| \geq \frac{2}{y} \right\} \right)  
+\end{align*} 
+
+
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Tightness and Characteristic Functions: continued}
+
+ \begin{itemize}
+ 
+ \item<1-> \textbf{Proof continued:} The previous discussion shows that $\mu_n[\{x: |x| \geq \frac{2}{y}\}] \leq \frac{1}{y} \int_{-y}^{y} [1-\phi_n(t)] dt$. 
+ 
+\item<2->[-] Now since $g(t)$ is continuous at 0, and $g(0)=\lim_n \phi_n(0)=1$, then for any $\varepsilon>0$, we can always find $y_0 \in (0,t_0)$ such that:
+$$
+|1 - g(t)| < \varepsilon / 4
+$$
+whenever $|t| < y_0$. Then
+
+\begin{align*}
+\left| \frac{1}{y_0} \int_{-y_0}^{y_0} [1-g(t)] dt \right| &\le  \frac{1}{y_0} \int_{-y_0}^{y_0} \left|1-g(t)\right| dt \\
+&\le  \frac{1}{y_0} \int_{-y_0}^{y_0} \varepsilon/4 dt = \varepsilon/2 \\
+\end{align*}
+\end{itemize}
+ }
+
+\frame
+{
+\frametitle{Tightness and Characteristic Functions: continued}
+
+\begin{itemize}
+ 
+\item<1-> \textbf{Proof continued:} The previous discussion shows that 
+ \begin{enumerate}
+ \item $\mu_n[\{x: |x| \geq \frac{2}{y}\}] \leq \frac{1}{y} \int_{-y}^{y} [1-\phi_n(t)] dt$ and
+ \item $\left| \frac{1}{y_0} \int_{-y_0}^{y_0} [1-g(t)] dt \right| \le \varepsilon/2$
+\end{enumerate} 
+ 
+\item<3->[-] On the other hand, as $\phi_n(t)\rightarrow g(t)$ for  $|t|<t_0$, and $|\phi_n(t)| \le 1$, we can apply the dominated convergence theorem:
+ $$ \left|\int_{-y_0}^{y_0} [1-\phi_n(t)] dt  -\int_{-y_0}^{y_0} [1-g(t)] dt \right| \leq \varepsilon/2 $$
+  for $n>N$. 
+\item<4->[-] Then for all $n>N$, 
+$$\mu_n[\{x: |x| \geq \frac{2}{y_0}\}] \leq \frac{1}{y_0} \int_{-y_0}^{y_0} [1-\phi_n(t)] dt \leq \varepsilon$$
+\item<5->[-] It then follows that $\{\mu_n\}$ must be tight. 
+
+\end{itemize}
+ }
+
+\section{Characteristic Function}
+
+\subsection{(Levy's) Continuity Theorem}
+
+\frame
+{
+  \frametitle{Continuity Theorem} 
+
+ \begin{itemize}
+ 
+            \item<1->[] \begin{Theorem}[The Continuity Theorem] Let $\mu, \mu_1, \mu_2,\cdots$  be probability measures with characteristic functions $\phi, \phi_1, \phi_2,\cdots$. Then $\mu_n$ converges weakly to $\mu$ if and only if $\phi_n(t)\rightarrow \phi(t)$ for all $t \in \mathbf{R}$.  
+            \end{Theorem}
+
+% \item<2->[Q1:]  \textbf{Does characteristic function uniquely determines probability measure?} 
+% 
+%   \item<3->[Q2:] \textbf{Under what condition, if $\mu$ is the only possible weak limit of a sequence of probability measures, this sequence of probability measures must converge weakly to  $\mu$?} 
+
+\end{itemize}
+That is, the weak convergence is equivalent to the pointwise convergence of characteristic function. 
+}
+
+\frame
+{
+  \frametitle{Results So Far} 
+
+ \begin{itemize}
+   \item<1->[] \begin{Theorem}[Fourier Uniqueness Theorem] Let $X, Y$ be random variables. Then $\phi_X(t)=\phi_Y(t)$ if and only if $\mathcal{L}(X)=\mathcal{L} (Y)$.   
+   \end{Theorem}
+   
+ \item<2-> \textbf{Tightness of Measure} A collection of probability measure $\{\mu_n\}$ on $\mathbf{R}$ is \textbf{tight} if for all $\varepsilon>0$, there are $a<b$ with $\mu_n([a,b]) \geq 1-\varepsilon$ for all $n$. (Probability mass does not ``escape of infinity").
+    
+    
+ 
+ \item<3->[] \begin{Lemma} 
+ Let $\{\mu_n\}$ be a sequence of probability measures on $\mathbf{R}$, and $\{\phi_n(t)\}$ be the characteristic functions. If there is a function $g$ that is continuous at 0, and $\phi_n(t)\rightarrow g(t)$ for all $|t|<t_0$ ($t_0>0$), then $\{\mu_n\}$ is tight. 
+ \end{Lemma}
+
+   
+ \end{itemize}
+}
+
+\frame
+{
+  \frametitle{Tightness and Weak Convergence I}
+
+ \begin{itemize}
+ 
+ \item<1-> Our discussion shows that, $\{\mu_n\}$ in the Continuity Theorem is tight. Here we will introduce a key property of a tight sequence of measures. That is, you may always find a subsequence that converges weakly to a probability measure. 
+ 
+  \item<2->[] \begin{Theorem}[11.1.10] 
+ Let $\{\mu_n\}$ be a tight sequence of probability measure, then there must be a subsequence $\{\mu_{n_k}\}$ and another probability measures $\mu$, such that $\{\mu_{n_k}\}$ converges weakly to $\mu$.
+ \end{Theorem}
+ 
+\item<3-> \textbf{Proof:} Let $F_n(x)$ represents the CDF of $\mu_n$. The Helly selection principle (Lemma 11.1.8 of the textbook) states that, for a sequence of CDFs $\{F_n(x)\}$ (not necessarily tight), there is always a subsequence $\{F_{n_k} (x)\}$ and a non-decreasing right-continuous function $F$ ($0\leq F\leq1$) such that $F_n(x)\rightarrow F(x)$ at all continuity points of $F$.  
+\item<4->[-] With the extra condition of tightness, we can show that, such $F$ must be a proper CDF of a probability measure $\mu$. 
+ 
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Tightness and Weak Convergence I: continued}
+
+ \begin{itemize}
+
+\item<1-> \textbf{Proof continued:} To show $F$ is a proper CDF, we only need to show that $\lim_{x\rightarrow \infty} F(x)=1$ and $\lim_{x\rightarrow -\infty} F(x)=0$.
+
+\item<2->[-] Since $\{\mu_n\}$ is tight, $\{\mu_{n_k}\}$ is also tight. For any $\varepsilon>0$, we can find $a<b$ such that $a,b$ are the continuity points of $F$ (the discontinuous points of $F$ is at most countable) and $\mu_{n_k} ((a,b])\geq 1-\varepsilon$ for all $n$:
+\item<3->[]\begin{align*}
+\lim_{x\rightarrow \infty} F(x)-\lim_{x\rightarrow -\infty} F(x) & \geq F(b)-F(a)  \\ & =\lim_k [F_{n_k} (b)-F_{n_k} (a) ] \\ & =\lim_k \mu_{n_k} ((a,b])\geq 1-\varepsilon
+\end{align*}
+\item<4->[] for all $\varepsilon>0$, then $\lim_{x\rightarrow \infty} F(x)-\lim_{x\rightarrow -\infty} F(x) \geq 1$ and we have $\lim_{x\rightarrow \infty} F(x)=1$ and $\lim_{x\rightarrow -\infty} F(x)=0$.
+
+\item<4->[-] For a proper CDF $F(x)$, we can always define the measure $\mu$ as $\mu((a,b])=F(b)-F(a)$. Then by definition, $\{\mu_{n_k}\}$ converges weakly to $\mu$. 
+ 
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Tightness and Weak Convergence II}
+
+ \begin{itemize}
+
+\item<1-> A tight sequence always has a subsequence that converges weakly. The following corollary shows that, if there is only one possible weak limit,  the full sequence would converge weakly as well. 
+ \item<2->[] \begin{Corollary}[11.1.11]
+ Let $\{\mu_n\}$ be a tight sequence of probability measures. Suppose that for any subsequence $\{\mu_{n_k}\}$, if it converges weakly, it must converge to probability measure $\mu$. Then $\{\mu_n\}$ must converge to $\mu$.
+ \end{Corollary}
+\item<3->\textbf{Proof:} Suppose that  $\{\mu_n\}$ does not converge to $\mu$, then $F_n(x)$ would not converge to $F(x)$  at some $x$ with $\mu(\{x\})=0$. Hence, we can find $x\in \mathbf{R}$, $\varepsilon>0$ and a subsequence $\{n_k\}$ so that for all $k$, $|F_{n_k} (x)-F(x)|\geq \varepsilon$.
+\item<4->[-] As $\{\mu_{n_k}\}$ is tight, too, there must be a further subsequence of $\{\mu_{n_{k_j}}\}$ that converges weakly. However, according to the condition, this subsequence of $\{\mu_{n_{k_j}}\}$ must converge weakly to $\mu$. This is a contradiction.
+%, which contradicts the fact $|F_{n_k} (x)-F(x)|\geq \varepsilon$. Thus, $\{\mu_n\}$ must converge to $\mu$.
+
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Back to Continuity Theorem}
+
+ \begin{itemize}
+
+\item<1-> Now we have enough results to prove the ``if'' part of continuity theorem, that is, if $\phi_n(t)\rightarrow \phi(t)$ for all $t\in \mathbf{R}$ then $\{\mu_n\}$ converges weakly to $\mu$. The argument runs as following:
+
+\item<2-> [(a)] As $\phi_n(t)\rightarrow \phi(t)$ for all $t\in \mathbf{R}$, and $\phi(t)$ is continuous at $0$, then $\{\mu_n\}$ is tight (Theorem 11.1.13).
+
+\item<3->[(b)] As $\{\mu_n\}$ is tight, there must be a subsequence $\{\mu_{n_k}\}$ that converges weakly to a probability measure $\nu$ (Theorem 11.1.10).
+
+\item<4->[(c)] As $\{\mu_{n_k}\}$  converges weakly to a probability measure $\nu$, the corresponding characteristic functions $\phi_{n_k} (t)\rightarrow \phi_{\nu} (t)$ for all $t\in \mathbf{R}$ (easy half of this proof we did last class).
+
+\item<5->[(d)] But $\phi_{n_k} (t)\rightarrow \phi (t)$ as well, then $ \phi (t)= \phi_{\nu} (t)$. By the Fourier uniqueness theorem (Corollary 11.1.7), $\nu=\mu$.
+
+\item<6-> [(e)] Then $\mu$ is the only possible weak limit of $\{\mu_n\}$. Thus, $\{\mu_n\}$ converges weakly to $\mu$ (Corollary 11.1.11). 
+\end{itemize}
+
+QED.
+ }
+
+\subsection{Method of Moments}
+
+\frame
+{
+  \frametitle{Moment and Weak Convergences}
+
+ \begin{itemize}
+
+\item<1-> The continuity theorem demonstrates that weak convergence is equivalent to the convergence of characteristic functions. On the other hand, the convergence of moments (even all the moments) does not necessarily indicate weak convergence. Still, under the following condition, we can still determine the weak convergence based on the convergence of moments. 
+
+\item<2-> \textbf{Determined by the Moments:} We say a distribution $\mu$ is determined by its moments if: 1) For all $k\in \mathbf{N}$, $\int |x^k| \mu(dx)<\infty$. 2) If there is another distribution $\nu$ such that $\int x^k \mu(dx)=\int x^k \nu(dx)$ for all $k\in \mathbf{N}$, then $\mu=\nu$.
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Moment and Weak Convergences}
+
+
+\textbf{Remark} Not all distributions are determined by their moments. Example: a log-normal distribution. Let $g(x)$ be the density function of a log-normal distribution. Then define $h(x)=g(x) [1+\sin (2\pi \log x)]$, then we can show that $g(x)$ is a proper density function, and the distribution determined by $g(x)$ has the same moments as the log-normal distribution. 
+
+\includegraphics[width=50mm]{"lognormal_v_weirdlognormal.png"}
+
+ }
+
+\frame
+{
+  \frametitle{Determined by the Moments and Weak Convergence}
+
+ \begin{itemize}
+
+\item<1->[]\begin{Theorem}[11.4.1]Assume $\mu$ is determined by its moments and let $\{\mu_n\}$ be a sequence of distributions whose moments are all finite, and $\lim_n \int x^k \mu_n(dx)=\int x^k \mu(dx)$ for each $k\in \mathbf{N}$. Then $\{\mu_n\}$ converges weakly to $\mu$. 
+\end{Theorem}
+
+\item<2-> \textbf{Proof:} First we will show that $\{\mu_n\}$ is tight
+%, then we show that $\mu$ is the only weak limit of $\{\mu_n\}$. Then by the same argument as in the continuity theorem, $\{\mu_n\}$ converges weakly to $\mu$.
+
+\item<3->[-] Note that as $\lim_n \int x^k \mu_n(dx)=\int x^k \mu(dx)<\infty$, for each $k$, we can find finite constants $M_k$ such that $|\int x^k \mu_n(dx)| \leq M_k$. 
+
+\item<4->[-] Let $Y_n\sim \mu_n$, then 
+$$\mu_n([-R, R])=1-\BP(|Y_n|^2>R^2)\geq 1-\frac{\BE(|Y_n|^2)}{R^2}\geq 1-\frac{M_2}{R^2},$$
+
+\item<5-> for all $n$. Then we can always choose $R$ big enough, so that $\mu_n([-R, R])\geq 1-\frac{M_2}{R^2}\geq 1-\varepsilon$. Thus $\{\mu_n\}$ is tight.
+
+
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Determined by the Moments and Weak Convergence}
+
+ \begin{itemize}
+
+\item<2-> \textbf{continued:} By Theorem 11.1.10, every tight sequence of measures has a weakly convergent subsequence. 
+
+\item<3-> \textbf{continued:} Recall \begin{Corollary}[11.1.11]
+ Let $\{\mu_n\}$ be a tight sequence of probability measures. Suppose that for any subsequence $\{\mu_{n_k}\}$, if it converges weakly, it must converge to probability measure $\mu$. Then $\{\mu_n\}$ must converge to $\mu$.
+ \end{Corollary}
+ 
+ \item<4-> If we can verify the antecedent, then we can prove our final result.
+
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Determined by the Moments and Weak Convergence}
+
+ \begin{itemize}
+
+\item<5-> \textbf{continued:} Suppose we can find a subsequence $\{\mu_{n_r}\}$ that converges weakly to some measure $\nu$. By Skorohod's representation theorem, we can find random variables $Y$ and $\{Y_r\}$ such that $Y\sim \nu$, and $Y_r\sim \mu_{n_r}$ and $Y_r \overset{\text{a.s.}}{\to} Y$ almost surely. Furthermore, $Y^k_r \overset{\text{a.s.}}{\to} Y^k$.
+
+\item<6-> Next 
+%ow we also claim that $\BE(Y_r^k)\rightarrow \BE(Y^k)$ for each $k\in \mathbf{N}$ as: 
+
+$$\BE(|Y_r|^k\BI_{|Y_r|^k\geq \alpha})\leq \BE \left(\frac{|Y_r|^{2k}}{\alpha}\BI_{|Y_r|^k\geq \alpha}\right)  \leq \frac{1}{\alpha} \BE(|Y_r|^{2k}) \leq\frac{M_{2k}}{\alpha},$$
+for $\alpha>0$. 
+
+\item<7-> Thus, as $\alpha\rightarrow \infty$,
+
+$$\sup_r \BE(|Y_r|^k\BI_{|Y_r|^k\geq \alpha})\leq \frac{M_{2k}}{\alpha}\rightarrow \infty.$$
+
+Hence $\{Y_r^k\}$ are uniformly integrable.
+
+\item<8-> By the uniform integrability convergence theorem $\BE[Y_r^k] \to E[Y^k]$, so $\lim_n \int x^k \mu_{n_r}(dx)=\int x^k \nu(dx)$. 
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Determined by the Moments and Weak Convergence}
+
+ \begin{itemize}
+
+  \item<9-> Now we want to show that $\nu$ must equal $\mu$. By hypothesis, all the moments converge to moments of $\mu$. And by the previous slide $\lim_n \int x^k \mu_{n_r}(dx)=\int x^k \nu(dx)$.
+
+\item<10->  We have $\lim_n \int x^k \mu_{n_r}(dx)=\int x^k \mu(dx)$. Then $\int x^k \mu(dx)=\int x^k \nu(dx)$ for all $k$. As $\mu$ is determined by its moments, we have $\mu=\nu$. That is, $\mu$ is the only weak limit of $\{\mu_n\}$.
+
+\item<11-> So we can invoke Corollary 11.1.11, and thus we have $\mu_n \Rightarrow \mu$.
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Determined by the Moments}
+
+We will skip the proof of the following result:
+ \begin{itemize}
+
+\item<1->[]\begin{Theorem}[11.4.3]Let $X$ be a random variable. If for some $s_0>0$, $M_X(s)<\infty$ when $|s|<s_0$, then $\mathcal{L}(X)$ is determined by its moments. \end{Theorem}
+
+%\item<2-> \textbf{Sketch of the Proof:} As the moment generating function, if finite within an interval around 0,  can be expanded as the sum of moments, we can show that,  if $X$ and $Y$ have the same moments, then $M_X(s)=M_Y(s)$ when $|s|<s_0$. 
+%
+%\item<3->[-] Then if we define $f_X(z)=\BE(e^{zX})$, $f_Y(z)=\BE(e^{zY})$ ($z$ is complex). So when $z$ is real, $f_X(z)$ represents $M_X(s)$, and when $z=it$,  $f_X(z)=\phi_X(t)$. We can argue that $f_X(z)$, $f_Y(z)$ are both ``analytical function'' when $|\Re(z)|<s_0$ and are equal when $z$ is real. Then following the continuity of analytical function,  $f_X(z)=f_Y(z)$ over all $|\Re(z)|<s_0$, which covers $\phi_X(t)=\phi_Y(t)$ for all $t\in \mathbf{R}$. So, by the uniqueness of characteristic function, $X$ and $Y$ follows the same distribution. 
+\end{itemize}
+ }
+
+\section{Weak Convergence}
+
+\subsection{Characteristic Function}
+
+\subsection{Continuity Theorem}
+
+\subsection{Method of Moments}
+
+\subsection{Central Limit Theorem}
+
+\frame
+{
+  \frametitle{Central Limit Theorem}
+
+ \begin{itemize}
+\item<1-> []\begin{Theorem}[Central Limit Theorem] If $X_1, X_2, \ldots, $ are i.i.d. random variables with finite mean $\mu$ and finite variance $\sigma^2$. Let $S_n=X_1+X_2+\cdots X_n$. Then as $n\rightarrow \infty$, $\mathcal{L}(\frac{S_n-n\mu}{\sqrt{n\sigma^2}})$ converges weakly to $N(0,1)$. If we use $\Phi(x)$ to represent the CDF of $N(0,1)$, then the CLT can be written as: 
+
+for all $x\in \mathbf{R}$, $\lim_{n\rightarrow \infty} \BP(\frac{S_n-n\mu}{\sqrt{n\sigma^2}}\leq x)=\Phi(x).$
+\end{Theorem}
+
+\item<2-> The proof uses the continuity theorem. The following facts are important:
+
+\item<3->[1)] The characteristic function of $N(0,1)$ is $e^{-\frac{t^2}{2}}$.
+\item<4->[2)] For any random variables $X$ with finite second moments: 
+$$\phi(t)=1+it\BE(X)-\frac{t^2}{2} \BE(X^2)+o(|t^2|).$$
+\noindent where ``small o" notation $o(|t^2|)$ represents a certain quantity so that $o(|t|^2)/(|t|^2)\rightarrow 0$ as $t\rightarrow 0$. 
+
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Central Limit Theorem: Proof}
+
+ \begin{itemize}
+\item<1-> \textbf{Proof:} First, without loss of generality, we assume $\mu=0$, $\sigma^2=1$. Then our task is to show that, the distribution of $\frac{S_n-n\mu}{\sqrt{n\sigma^2}}=\frac{S_n}{\sqrt{n}}$ converges weakly to $N(0,1)$ distribution. And it would be sufficient to show $\phi_{S_n/\sqrt{n}}(t)\rightarrow e^{-t^2/2}$ for all $t\in \mathbf{R}$. 
+\item<2->[-] Since $X_1, X_2, \ldots$ are i.i.d, let $\phi(t)=\BE(e^{itX_1})$, then
+\begin{align*}
+\phi_{S_n/\sqrt{n}}(t)&=\prod_{i=1}^n \phi_{X_i/\sqrt{n}}=[\phi(t/\sqrt{n})]^n \\
+&=[1-\frac{t^2}{2n}+o(\frac{1}{n})]^n \\
+&\rightarrow e^{-\frac{t^2}{2}}
+\end{align*}
+%&=\big( [1-\frac{t^2}{2n}+o(\frac{1}{n})]^{ \frac{1}{-\frac{t^2}{2n}+o(\frac{1}{n})}}\big)^{n(-\frac{t^2}{2n}+o(\frac{1}{n}))} \\
+
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Convergence Speed of CLT}
+
+ \begin{itemize}
+ \item<1-> When we discussed the law of large numbers, we considered large deviations theory, which studies how rapidly the average converges to the mean. The answer is exponentially fast, as long as the moment generating function exists. 
+ 
+ \item<2-> Here we can also discuss similar issues for the CLT. What conclusion can we draw for  $\BP(\frac{S_n-n\mu}{\sqrt{n\sigma^2}} \leq x)-\Phi(x)$? 
+ 
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Convergence Speed of CLT}
+
+ \begin{itemize} 
+ 
+ \item<2-> []\begin{Theorem}[Berry-Esseen Theorem] Assume $X_1, X_2, \ldots $ are i.i.d. random variables with a finite mean $\mu$, finite variance $\sigma^2$ and a finite third central moment. If we denote $\rho=\BE|X_1-\mu|^3$, and  $S_n=X_1+X_2+\cdots X_n$, then as $n\rightarrow \infty$, 
+ $$\sup_x| \BP(\frac{S_n-n\mu}{\sqrt{n\sigma^2}} \leq x)-\Phi(x)| \leq \frac{C\rho}{\sigma^3\sqrt{n}},$$
+ where $C$ is a constant ($(2\pi)^{-1/2}\leq C <0.8$)
+ \end{Theorem}
+
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Convergence Speed of CLT: Example}
+
+ \begin{itemize}
+ \item<1-> For instance, in practice, we often approximate a $Bin(n,p)$ with $N(np, np(1-p))$. This is because we can regard $S_n\sim Bin(n,p)$ as the sum of $n$ i.i.d. $Bern(p)$ random variables. Then by the central limit theorem, we have: 
+ $$\BP(\frac{S_n-np}{\sqrt{np(1-p)}}\leq x)\rightarrow \Phi(x).$$
+ 
+ \item<2-> Now if we apply Berry-Essen Theorem, the third central moment of $Bern(p)$ is $\rho=(1-p)^3p+p^3 (1-p)=p(1-p)[p^2+(1-p)^2]$. Then we have:
+ $$\sup_x| \BP(\frac{S_n-np}{\sqrt{np(1-p)}} \leq x)-\Phi(x)| \leq C \frac{p^2+(1-p)^2}{\sqrt{np(1-p)}}.$$
+
+ \item<3->[-] Then above result suggests that the approximation of the CDF of $\frac{S_n-np}{\sqrt{np(1-p)}}$ by the standard normal CDF can be poor when $p$ or $1-p$ is small (the distribution of $Bin(n,p)$ is very asymmetric). In these case, it would usually better to approximate the Binomial distribution with Poisson distribution.  
+ 
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Extension of Central Limit Theorem: Triangular Array}
+   \begin{itemize}
+
+\item<1-> The central limit theorem we studied requires that all the random variables are i.i.d., which are very limited. Here we will discuss the possible ways to relax this condition. First, we will introduce the concept of "triangular array" that is used to reformulate the problem. 
+
+\item<2->\textbf{Triangular Arrays:} A collection of random variables $\{Z_{nk}: n\geq 1, 1\leq k \leq r_n\}$ so that the r.v.s. in each row are independent. 
+$$\begin{array}{llll}
+Z_{11},\cdots, & Z_{1r_1} & \\
+Z_{21},\cdots,  & \cdots, &  Z_{2 r_2} \\
+\cdots \\
+Z_{n1},\cdots,  & \cdots, & \cdots  &  Z_{n r_n} \\
+\cdots \\
+\end{array}$$
+\item<3-> We will assume that $\BE(Z_{nk})=0$ and $Var(Z_{nk}) =\sigma_{nk}^2$. Set $S_n=Z_{n1}+\cdots+Z_{nr_n}$, and $s_n^2=Var(S_{nk})=\sigma^2_{n1}+\cdots+\sigma^2_{nr_n}$. Then the question is, under what condition, the distribution of $S_n/s_n$ would converge to $N(0,1)$? 
+
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{ Lindeberg and Lyapunov Condition}
+   \begin{itemize}
+
+\item<1-> []\begin{Theorem}[Lindeberg Central Limit Theorem] For triangular array $\{Z_{nk}\}$, if the following Lindeberg condition holds:
+$$\lim_{n\rightarrow \infty} \frac{1}{s_n^2} \sum_{k=1}^{r_n} \BE(Z_{nk}^2 \BI_{|Z_{nk}|\geq \varepsilon s_n})=0,$$
+for any $\varepsilon>0$, then $\mathcal{L} (S_n/s_n)$ converges weakly to $N(0,1)$.
+\end{Theorem}
+
+\item<2-> []\begin{Theorem}[Lyapunov Central Limit Theorem] For triangular array $\{Z_{nk}\}$, if for some $\delta>0$
+$$\lim_{n\rightarrow \infty} \sum_{k=1}^{r_n} \frac{ \BE(Z_{nk}^{2+\delta})}{s_n^{2+\delta}}=0,$$
+then $\mathcal{L} (S_n/s_n)$ converges weakly to $N(0,1)$.
+\end{Theorem}
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Lindeberg Condition and Lyapunov Condition: Example}
+   \begin{itemize}
+
+\item<1->\textbf{Example:} Let $Y_1, Y_2,\ldots$ be i.i.d. random variables with mean $0$ and variance $1$, and $\{c_n\}$ be a constant sequence. If $u_n=\frac{\max_{1\leq k\leq n} c_k^2}{c_1^2+\cdots+c_n^2}\rightarrow 0$ as $n \rightarrow \infty$, then $\mathcal{L}(\frac{\sum_{k=1}^n c_kY_k}{\sqrt{c_1^2+\cdots+c_n^2}})$ converges weakly to $N(0,1)$. 
+
+\item<2-> We can construct triangular array $\{Z_{nk}\}$ so that for $1\leq k \leq n$, $Z_{nk}=c_kY_k$, then $S_n=\sum_{k=1}^n c_kY_k$ and $s_n^2=c_1^2+\cdots+c_n^2$. Then the Lindeberg condition can be verified:
+\item<3->[] \begin{align*}
+\frac{1}{s_n^2} \sum_{k=1}^{r_n} \BE(Z_{nk}^2 \BI_{|Z_{nk}|\geq \varepsilon s_n})& =\frac{1}{s_n^2} \sum_{k=1}^{n} \BE(c_{k}^2Y_{k}^2 \BI_{c_k^2|Y_{k}|^2 \geq \varepsilon^2 s^2_n}) \\
+&\leq \frac{1}{s_n^2} \sum_{k=1}^{n} c_{k}^2 \BE(Y_{k}^2 \BI_{|Y_{k}|^2 \geq \varepsilon^2 \frac{1}{u_n}}) 
+\\ & =\frac{\sum_{k=1}^{n} c_{k}^2}{s_n^2} \BE(Y_{1}^2 \BI_{|Y_{1}|^2 \geq \varepsilon^2 \frac{1}{u_n}}) \\
+& =\BE(Y_{1}^2 \BI_{|Y_{1}|^2 \geq \varepsilon^2 \frac{1}{u_n}}) \rightarrow 0.
+\end{align*}
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Lindeberg Condition and Lyapunov Condition: Example}
+   \begin{itemize}
+
+
+\item<1->\textbf{Example:} Let $Y_1, Y_2,\ldots$ be i.i.d. random variables with mean $0$ and variance $1$, and $\{c_n\}$ be a constant sequence. If $u_n=\frac{\max_{1\leq k\leq n} c_k^2}{c_1^2+\cdots+c_n^2}\rightarrow 0$ as $n \rightarrow \infty$, then $\mathcal{L}(\frac{\sum_{k=1}^n c_kY_k}{\sqrt{c_1^2+\cdots+c_n^2}})$ converges weakly to $N(0,1)$. 
+
+
+\item<2-> If for some $\delta>0$, $\BE(Y_1^{2+\delta})=M<\infty$, we can also verify the Lyapunov condition.
+
+\item<3->[] \begin{align*}
+\sum_{k=1}^{r_n} \frac{ \BE(Z_{nk}^{2+\delta})}{s_n^{2+\delta}}& =\sum_{k=1}^{n} \frac{c_k^{2+\delta} \BE(Y_{k}^{2+\delta})}{s_n^{2+\delta}}\\
+&=M\sum_{k=1}^{n} \frac{c_k^{2+\delta}}{s_n^{2+\delta}}=M\sum_{k=1}^{n} \frac{c_k^{2}}{s_n^2} (\frac{c_k^2}{s_n^2})^{\delta/2} \\
+&\leq M\sum_{k=1}^{n} \frac{c_k^{2}}{s_n^2} (u_n)^{\delta/2}=M (u_n)^{\delta/2}  \rightarrow 0.
+\end{align*}
+
+\end{itemize}
+}
+
+\section{Weak Convergence}
+
+\subsection{Characteristic Function}
+
+\subsection{Continuity Theorem}
+
+\subsection{Central Limit Theorem}
+
+\frame
+{
+  \frametitle{Triangular Array}
+   \begin{itemize}
+
+
+\item<1->\textbf{Triangular Arrays:} A collection of random variables $\{Z_{nk}: n\geq 1, 1\leq k \leq r_n\}$ so that the r.v.s. in each row are independent. 
+$$\begin{array}{llll}
+Z_{11},\cdots, & Z_{1r_1} & \\
+Z_{21},\cdots,  & \cdots, &  Z_{2 r_2} \\
+\cdots \\
+Z_{n1},\cdots,  & \cdots, & \cdots  &  Z_{n r_n} \\
+\cdots \\
+\end{array}$$
+\item<3-> We will assume that $\BE(Z_{nk})=0$ and $Var(Z_{nk}) =\sigma_{nk}^2$. Set $S_n=Z_{n1}+\cdots+Z_{nr_n}$, and $s_n^2=Var(S_{n})=\sigma^2_{n1}+\cdots+\sigma^2_{nr_n}$. Then the question is, under what condition, the distribution of $S_n/s_n$ would converge to $N(0,1)$? 
+
+\end{itemize}
+ }
+
+\frame
+{
+  \frametitle{Lyapunov Condition Implies Lindeberg Condition}
+   \begin{itemize}
+
+
+\item<1-> For a triangular array $\{Z_{nk}\}$, if for some $\delta>0$
+$$\lim_{n\rightarrow \infty} \sum_{k=1}^{r_n} \frac{ \BE(Z_{nk}^{2+\delta})}{s_n^{2+\delta}}=0,$$
+then for any $\varepsilon>0$.
+$$\lim_{n\rightarrow \infty} \frac{1}{s_n^2} \sum_{k=1}^{r_n} \BE(Z_{nk}^2 \BI_{|Z_{nk}|\geq \varepsilon s_n})=0.$$
+
+\item<2->\textbf{Proof:} \begin{align*}
+\frac{1}{s_n^2} \sum_{k=1}^{r_n} \BE(Z_{nk}^2 \BI_{|Z_{nk}|\geq \varepsilon s_n})& \leq \frac{1}{s_n^2} \sum_{k=1}^{r_n} \BE[Z_{nk}^2 (\frac{Z_{nk}}{\varepsilon s_n} )^{\delta} \BI_{|Z_{nk}|\geq \varepsilon s_n}] \\
+&= \frac{1}{\varepsilon^{\delta}} \sum_{k=1}^{r_n} \BE( \frac{Z_{nk}^{2+\delta}}{s_n^{2+\delta}}  \BI_{|Z_{nk}|\geq \varepsilon s_n})  \\
+&\leq \frac{1}{\varepsilon^{\delta}} \sum_{k=1}^{r_n} \BE( \frac{Z_{nk}^{2+\delta}}{s_n^{2+\delta}})   \rightarrow 0.
+\end{align*}
+
+\end{itemize}
+}
+
+\frame
+{
+\frametitle{Infinitely Divisible Distributions}
+\begin{itemize}
+
+\item<1-> The limit  of the triangular array is not restricted to the Normal distribution. 
+
+\item<2-> \textbf{Example:} If $Z_{nk}\sim Bern(\lambda/n)$, then $\mathcal{L} (S_n)$ would converge weakly to $Poisson(\lambda)$.
+
+\item<3-> Generally speaking, in the triangular array, if: 
+\begin{enumerate}
+\item $\sup_n s_n^2<\infty$; 
+\item the uniformly asymptotically negligible (u.a.n.) (or uniform smallness) condition holds:
+$$
+u_n = \frac{\max_{1\leq k\leq n_r} \sigma_{nk}^2}{s_n^2} \rightarrow 0
+$$ 
+\item The weak limit of  $\mathcal{L} (S_n)$ exists,  
+\end{enumerate}
+then the limit must be an  \textbf{infinitely divisible} distribution. 
+
+\end{itemize}
+}
+
+\frame
+{
+\frametitle{Infinitely Divisible Distributions}
+\begin{itemize}
+
+\item<1->\textbf{Infinitely Divisible Distribution} A distribution $\mu$ is called infinitely divisible if for any $n\in \mathbf{N}$, we can find i.i.d. random variables $X_1, X_2, \cdots, X_n$ such that $X_1+X_2+\cdots+ X_n\sim \mu$.  
+
+\item<2-> Examples of infinitely divisible distributions are: Normal, Poisson, Cauchy...
+
+\item<3-> On the other hand, an infinitely divisible distribution must be the limit of some triangular array. 
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{On the Proof of CLT}
+   \begin{itemize}
+
+\item<1->Our proof of the classical version of CLT relies on the following fact:  For any random variables $X$ with finite second moments: 
+$$\phi(t)=1+it\BE(X)-\frac{t^2}{2} \BE(X^2)+o(|t^2|).$$
+
+
+
+\item<2-> Here we will discuss why the remainder term is of the order $o(|t^2|)$.
+
+%\item<3-> First, through induction and integration by parts, we have:
+%\begin{gather*}
+% e^{ix}-\sum_{k=0}^n \frac{(ix)^k}{k!} =\frac{i^{n+1}}{n!} \int_{0}^x (x-s)^n e^{is} ds=\frac{i^{n}}{(n-1)!} \int_{0}^x (x-s)^{n-1} ( e^{is}-1) ds 
+%\end{gather*}
+%
+%
+%\item<4-> For the remainder terms in the above equation, without loss of generality, let assume $x>0$, and we have: 
+%\begin{gather*}
+%|\frac{i^{n+1}}{n!} \int_{0}^x (x-s)^n e^{is} ds| \leq \frac{1}{n!} \int_{0}^x (x-s)^n ds = \frac{x^{n+1}}{(n+1)!}
+%\end{gather*}
+%
+%\begin{gather*}
+%|\frac{i^{n}}{(n-1)!} \int_{0}^x (x-s)^{n-1} ( e^{is}-1) ds | \leq \frac{2}{(n-1)!} \int_{0}^x (x-s)^{n-1} ds= \frac{2x^{n}}{n!}
+%\end{gather*}
+
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{On the Proof of CLT: continued}
+   \begin{itemize}
+
+\item<1->In Taylor's inequality states: 
+ $$ |e^{ix}-\sum_{k=0}^n \frac{(ix)^k}{k!}| \leq \min \{ \frac{|x|^{n+1}}{(n+1)!},  \frac{2|x|^{n}}{n!} \}$$
+
+For the proof, see the document I uploaded to Collab. Also, see the Billingsley textbook I referenced. 
+
+\item<2-> If the $n$-th moment of random variable $X$ is finite, replace $x$ with $Xt$, then take expectations:
+$$ |\phi(t) -\sum_{k=0}^n \frac{(it)^k}{k!} \BE(X^k) | \leq  \BE \big [ \min \{ \frac{|tX|^{n+1}}{(n+1)!},  \frac{2|tX|^{n}}{n!} \} \big]$$
+
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{On the Proof of CLT: continued}
+   \begin{itemize}
+
+
+\item<1-> $$ |\phi(t) -\sum_{k=0}^n \frac{(it)^k}{k!} \BE(X^k) | \leq  \BE \big [ \min \{ \frac{|tX|^{n+1}}{(n+1)!},  \frac{2|tX|^{n}}{n!} \} \big]$$
+
+\item<2-> And 
+\begin{gather*}
+\begin{align*}\lim_{|t|\rightarrow 0} \BE \big [ \min \{ \frac{|tX|^{n+1}}{(n+1)!},  \frac{2|tX|^{n}}{n!} \} \big] / |t|^n & = \lim_{|t|\rightarrow 0} \BE \big [ \min \{ \frac{|t| |X|^{n+1}}{(n+1)!},  \frac{2|X|^{n}}{n!} \} \big] \\ 
+&= \BE \big [ \lim_{|t|\rightarrow 0} \min \{ \frac{|t| |X|^{n+1}}{(n+1)!},  \frac{2|X|^{n}}{n!} \} \big ]=0
+\end{align*}
+\end{gather*}
+
+\item<3>[] The exchange of limit and expectation is justified based on the dominated convergence theorem. Thus:
+$\phi(t)=\sum_{k=0}^n \frac{(it)^k}{k!} \BE(X^k)+o(|t^n|) $
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof to Lindeberg Central Limit Theorem}
+   \begin{itemize}
+
+\item<1->[] \begin{Theorem}[Lindeberg Central Limit Theorem] For triangular array $\{Z_{nk}\}$, if the following Lindeberg condition holds:
+$$\lim_{n\rightarrow \infty} \frac{1}{s_n^2} \sum_{k=1}^{r_n} \BE(Z_{nk}^2 \BI_{|Z_{nk}|\geq \varepsilon s_n})=0,$$
+for any $\varepsilon>0$, then $\mathcal{L} (S_n/s_n)$ converges weakly to $N(0,1)$.
+\end{Theorem}
+
+
+\item<2-> \textbf{Proof:} WLOG, we may assume $s_n^2=1$ (otherwise we can just define $Z_{nk}^*=Z_{nk}/s_n.$ Then our goal is to show that, if $\lim_{n\rightarrow \infty} \sum_{k=1}^{r_n} \BE(Z_{nk}^2 \BI_{|Z_{nk}|\geq \varepsilon })=0$, $\mathcal{L} (S_n)$ converges weakly to $N(0,1)$.
+
+\item<3->[-] Based on the continuity theorem, we only need to show:
+
+$$\phi_{S_n} (t)=\prod_{k=1}^{r_n} \phi_{Z_{nk}}(t) \rightarrow e^{-t^2/2}.$$
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof to Lindeberg Central Limit Theorem: continued}
+   \begin{itemize}
+
+\item<1->\textbf{continued:} By the expansion of characteristic function, we have:
+$$\prod_{k=1}^{r_n} \phi_{Z_{nk}}(t)=\prod_{k=1}^{r_n} [1-\frac{t^2}{2} \sigma^2_{nk}+ o(|t|^2) ].$$
+
+\item<2->[-] As $1=s_n^2=\sum_{k=1}^{r_n}\sigma_{nk}^2$, 
+$$ e^{-\frac{t^2}{2}}=\prod_{k=1}^{r_n} e^{-\frac{t^2}{2}\sigma^2_{nk}}.$$
+
+\item<3->[-] We may investigate
+\begin{align*}  |\prod_{k=1}^{r_n} \phi_{Z_{nk}}(t)-e^{-\frac{t^2}{2}}|  & \leq |\prod_{k=1}^{r_n} \phi_{Z_{nk}}(t)-\prod_{k=1}^{r_n} (1-\frac{t^2}{2} \sigma^2_{nk})|\\ + &  |\prod_{k=1}^{r_n} (1-\frac{t^2}{2} \sigma^2_{nk})-\prod_{k=1}^{r_n} e^{-\frac{t^2}{2}\sigma^2_{nk}}|\end{align*}
+
+\item<4->[-] If both terms on the right side of inequality converges to 0 as $n\rightarrow \infty$, we can prove $\phi_{S_n} (t)=\prod_{k=1}^{r_n} \phi_{Z_{nk}}(t) \rightarrow e^{-t^2/2}.$
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof to Lindeberg Central Limit Theorem: continued}
+   \begin{itemize}
+
+\item<1->\textbf{continued:} To establish the limit behaviors of the aforementioned terms, we need the following lemma: 
+ \begin{Lemma} Let $z_1, \cdots, z_m$, $w_1, \cdots, w_m$ be complex numbers, and $|z_k|\leq 1, |w_k|\leq 1$ for $1\leq k\leq n$. Then: $$|z_1\cdots z_m-w_1\cdots w_m|\leq \sum_{k=1}^m |z_k-w_k|$$
+\end{Lemma}
+
+\item<2->[-] When $m=1$, the equality clearly holds. For $m+1$, 
+\begin{gather}
+\begin{align*}& |z_1\cdots z_mz_{m+1}-w_1\cdots w_m w_{m+1}| \\  = & |z_1\cdots z_mz_{m+1}-w_1\cdots w_m z_{m+1}+ w_1\cdots w_m z_{m+1}-w_1\cdots w_m w_{m+1}| \\ \leq & |z_1\cdots z_m-w_1\cdots w_m| |z_{m+1}|+|w_1\cdots w_m| |z_{m+1}-w_{m+1}| \\  \leq & \sum_{k=1}^{m+1} |z_k-w_k|\end{align*}
+\end{gather}
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof to Lindeberg Central Limit Theorem: continued}
+   \begin{itemize}
+
+\item<1->\textbf{continued:}  Now apply the lemma, we have:
+
+$$|\prod_{k=1}^{r_n} \phi_{Z_{nk}}(t)-\prod_{k=1}^{r_n} (1-\frac{t^2}{2} \sigma^2_{nk})| \leq \sum_{k=1}^{r_n} | \phi_{Z_{nk}}(t)-1+\frac{t^2}{2} \sigma^2_{nk} |$$
+\item<2->[-] Based on our discussion of the expansion of characteristic function,  $|\phi(t) -\sum_{k=0}^n \frac{(it)^k}{k!} \BE(X^k) | \leq  \BE \big [ \min \{ \frac{|tX|^{n+1}}{(n+1)!},  \frac{2|tX|^{n}}{n!} \} \big]$, thus:
+\item<3->[] $$|\phi_{Z_{nk}}(t)-1+\frac{t^2}{2} \sigma^2_{nk} | \leq \BE[\min \{|tZ_{nk}|^3, |tZ_{nk}|^2\}]$$
+
+\item<4->[-] For fixed $t$, $|tZ_{nk}|^3\leq |tZ_{nk}|^2$ if $Z_{nk}$ is small enough. Then for small $\varepsilon>0$,
+
+\begin{align*}\BE[\min \{|tZ_{nk}|^3, |tZ_{nk}|^2\}] &\le \BE[|tZ_{nk}|^3\BI_{|Z_{nk}|< \varepsilon}]+\BE[|tZ_{nk}|^2 \BI_{|Z_{nk}|  \geq \varepsilon}] \\ & \leq |t|^3\varepsilon \sigma_{nk}^2+ |t|^2 \BE[|Z_{nk}|^2 \BI_{|Z_{nk}|\geq \varepsilon}] 
+\end{align*}
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof to Lindeberg Central Limit Theorem: continued}
+   \begin{itemize}
+
+\item<1->\textbf{continued:}  Therefore, 
+
+\begin{align*} |\prod_{k=1}^{r_n} \phi_{Z_{nk}}(t)-\prod_{k=1}^{r_n} (1-\frac{t^2}{2} \sigma^2_{nk})| &  \leq \sum_{k=1}^{r_n} | \phi_{Z_{nk}}(t)-1+\frac{t^2}{2} \sigma^2_{nk} | \\
+=&\varepsilon |t|^3 \sum_{k=1}^{r_n} \sigma_{nk}^2 + |t|^2 \sum_{k=1}^{r_n} \BE[|Z_{nk}|^2 \BI_{|Z_{nk}|\geq \varepsilon}]  \\
+=&\varepsilon |t|^3  + |t|^2 \sum_{k=1}^{r_n} \BE[|Z_{nk}|^2 \BI_{|Z_{nk}|\geq \varepsilon}] 
+\end{align*}
+
+\item<2->[-] As the choice of $\varepsilon$ is arbitrary, , and for fixed $\varepsilon>0$, the second term converges to 0 as $n$ goes to infinity. We can then conclude that, for any fixed $t$, 
+
+$$ |\prod_{k=1}^{r_n} \phi_{Z_{nk}}(t)-\prod_{k=1}^{r_n} (1-\frac{t^2}{2} \sigma^2_{nk})|  \rightarrow 0,$$
+
+as $n\rightarrow \infty.$
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof to Lindeberg Central Limit Theorem: continued}
+   \begin{itemize}
+
+\item<1->\textbf{continued:}  Now we may turn our attention to: 
+$$ |\prod_{k=1}^{r_n} (1-\frac{t^2}{2} \sigma^2_{nk})-\prod_{k=1}^{r_n} e^{-\frac{t^2}{2}\sigma^2_{nk}}| \leq \sum_{k=1}^{r_n}| e^{-\frac{t^2}{2}\sigma^2_{nk}}-1+\frac{t^2}{2} \sigma^2_{nk}|$$
+
+\item<2->[-] But for any complex number $z$,
+$$|e^z-1-z|=|\sum_{k=2}^{\infty} \frac{z^k}{k!}| \leq |z^2| \sum_{k=2}^{\infty} \frac{|z^{k-2}|}{(k-2)!}=|z^2| e^{|z|}.$$
+
+\item<3->[-] Thus, 
+\begin{align*} |\prod_{k=1}^{r_n} (1-\frac{t^2}{2} \sigma^2_{nk})-\prod_{k=1}^{r_n} e^{-\frac{t^2}{2}\sigma^2_{nk}}| &  \leq \sum_{k=1}^{r_n} \frac{|t|^4}{4}\sigma^4_{nk} e^{\frac{|t|^2}{2}\sigma^2_{nk}} \\
+& \leq \frac{|t|^4}{4} u_n  e^{\frac{|t|^2}{2} u_n} \sum_{k=1}^{r_n} \sigma^2_{nk}= \frac{|t|^4}{4} u_n  e^{\frac{|t|^2}{2} u_n}.
+\end{align*}
+
+ where $u_n=\max_{1\leq k\leq r_n} \sigma_{nk}^2$.
+ 
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof to Lindeberg Central Limit Theorem: continued}
+   \begin{itemize}
+
+\item<1->\textbf{continued:}  Apply the Lindeberg condition, we can show that, $u_n=\max_{1\leq k\leq r_n} \sigma_{nk}^2 \rightarrow 0$ as $n\rightarrow \infty$ (uniform smallness condition).
+
+\item<2->[-] For any $\varepsilon>0$, we have:
+$$\sigma_{nk}^2=\BE(Z_{nk}^2)=\BE(Z_{nk}^2 \BI_{|Z_{nk}|<\varepsilon})+\BE(Z_{nk}^2 \BI_{|Z_{nk}|\geq \varepsilon}) \leq \varepsilon^2+ \BE(Z_{nk}^2 \BI_{|Z_{nk}|\geq \varepsilon}) $$
+\item<3->[-] Thus,
+$$u_n\leq \varepsilon^2+ \sum_{k=1}^{n_r} \BE(Z_{nk}^2 \BI_{|Z_{nk}|\geq \varepsilon}) $$
+
+\item<4->[-] By Lindeberg condition, we have $u_n\rightarrow 0$ as $n\rightarrow \infty.$, then,
+$$|\prod_{k=1}^{r_n} (1-\frac{t^2}{2} \sigma^2_{nk})-\prod_{k=1}^{r_n} e^{-\frac{t^2}{2}\sigma^2_{nk}}| \leq \frac{|t|^4}{4} u_n  e^{\frac{|t|^2}{2} u_n} \rightarrow 0.$$
+
+\item<5->[-] Combine the results above, we have: $ |\prod_{k=1}^{r_n} \phi_{Z_{nk}}(t)-e^{-\frac{t^2}{2}}| \rightarrow 0, $
+as $n\rightarrow \infty$. Thus, $\mathcal{L} (S_n)$ converges weakly to $N(0,1)$.
+
+
+ 
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Lindeberg Condition and Central Limit Theorem}
+   \begin{itemize}
+
+\item<1-> As we have discussed,  Lindeberg condition is a sufficient condition for the central limit theorem. Conversely, we might ask, if 
+the central limit theorem holds for the triangular array, would the Lindeberg condition hold? That is, is the Lindeberg condition a necessary condition for the CLT? 
+
+\item<2-> Generally speaking, Lindeberg condition is not necessary. However, if the u.a.n. condition holds ($u_n=\max_{1\leq k\leq r_n} \frac{\sigma_{nk}^2}{s_n^2} \rightarrow 0$, in the proof of Lindeberg CLT, we also show that Lindeberg condition implies u.a.n. condition), then Lindeberg condition is necessary. 
+
+\item<3->[] \begin{Theorem}[Lindeberg-Feller Theorem] For triangular array $\{Z_{nk}\}$, if the u.a.n. condition holds, then the Lindeberg condtion is necessary and sufficient for the validity of the central limit theorem: $\mathcal{L} (S_n/s_n)$ converges weakly to $N(0,1)$.
+
+\end{Theorem}
+
+ 
+\end{itemize}
+}
+
+\end{document}

@@ -1,0 +1,696 @@
+%\documentclass{beamer}
+\documentclass[handout]{beamer}
+%\usepackage{beamerthemesplit} %// Activate for custom appearance
+\usetheme{Boadilla}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{resizegather}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\newtheorem{Proposition}[theorem]{Proposition}%
+\newcommand{\BP}{\mathbf{P}}
+\newcommand{\BE}{\mathbf{E}}
+\newcommand{\BI}{\mathbf{1}}
+\newcommand{\BV}{\mathbf{Var}}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems}
+\newtcbtheorem[number within=section]{mytheo}{}%
+{colback=green!5,colframe=green!35!black,fonttitle=\bfseries}{th}
+
+\setbeamertemplate{theorems}[numbered]
+
+\title{STAT 7200}
+ \subtitle{Introduction to Advanced Probability \newline Chapter 5: Inequalities and Convergence}
+\author{Taylor R. Brown}
+\institute{}
+\date{}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\section[Outline]{}
+\frame{\tableofcontents
+``A First Look at Rigorous Probability Theory" (Jeffrey Rosenthal) Sections 5.1--5.4
+}
+
+\subsection{Probability Inequalities}
+
+\frame
+{
+  \frametitle{Markov and Chebychev's Inequalities}
+
+   \begin{itemize}
+       \item<1->[]
+   \begin{Theorem}[Markov's Inequality] For non-negative random variable $X$, if $\alpha>0$, then $\BP(X\geq \alpha)\leq \BE(X)/\alpha$. 
+   \end{Theorem}
+
+\item<2-> \textbf{Proof} Let $A=\{\omega: X(\omega)\geq \alpha \}$, then we have $X\geq \alpha \BI_{A}$. By the order-preserving property of expectation,  Markov' inequality follows immediately. 
+
+\item<3-> Despite its simplicity, Markov's inequality can be quite useful in practice. For example, applying it to $f(X)=(X-\BE(X))^2$ gives us Chebychev's inequality:
+
+\item<4->[] 
+   \begin{Corollary}[Chebychev's Inequalities] For any random variable $Y$ with finite variance, for $\alpha\geq 0$, we have $\BP(|Y-\mu_Y|\geq \alpha)\leq \BV(Y)/\alpha^2$. 
+   \end{Corollary}
+
+         
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{The Cauchy-Schwarz Inequality}
+
+   \begin{itemize}
+       \item<1->[]
+   \begin{Theorem}[Cauchy-Schwarz Inequality] For random variables $X, Y$ such that $\BE(X^2)<\infty, \BE(Y^2)<\infty$, we have $\BE(|XY|) \leq \sqrt{\BE(X^2)\BE(Y^2)} $. 
+   \end{Theorem}
+
+\item<2-> \textbf{Proof} 
+\begin{align*}
+0 &\le \BE\left[ \left( \frac{|X| }{\sqrt{ \BE[X^2] }} - \frac{|Y| }{\sqrt{ \BE[Y^2] }} \right)^2 \right]\\
+&= 1 + 1 -2 \frac{\BE(|YX|) }{\sqrt{\BE(X^2)}\sqrt{\BE(Y^2)} } \\
+&= 2\left[1 - \frac{\BE(|YX|) }{\sqrt{\BE(X^2) \BE(Y^2)} }\right]
+\end{align*}
+
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{The Cauchy-Schwarz Inequality}
+
+   \begin{itemize}
+       \item<1->[]
+   \begin{Theorem}[Cauchy-Schwarz Inequality] For random variables $X, Y$ such that $\BE(X^2)<\infty, \BE(Y^2)<\infty$, we have $\BE(|XY|) \leq \sqrt{\BE(X^2)\BE(Y^2)} $. 
+   \end{Theorem}
+
+\item<2-> Special case 1: correlation must always be between $-1$ and $1$. For r.v.s $X$ and $Y$ with finite variances, $\mathbf{Cov} (X, Y)= \BE((X-\BE X)(Y-\BE Y ))$. Then $|\mathbf{Cov} (X, Y)|\leq \BE(|X-\BE X||Y-\BE Y|)\leq \sqrt{\BV(X)\BV(Y)}$, and $|\mathbf{Corr} (X,Y)|\leq 1.$
+
+\item<3-> Special case 2: the Cram\'er-Rao inequality. For esimator $\hat{\theta}$ and score function $U$. $\BE[U] = 0$ and $\BV\left[ U\right] = I(\theta)$. 
+
+\item<4-> Note: some resources define CS inequality as $|\BE(XY)| \leq \sqrt{\BE(X^2)\BE(Y^2)}$, but this isn't as tight, and we can prove it by using this CS inequality and Jensen's together.
+
+ 
+         
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Jensen's Inequality}
+
+   \begin{itemize}
+       \item<1->[]
+   \begin{Theorem}[Jensen's Inequality] For random variable $X$ with finite mean, and a convex function $\phi: \mathbf{R}\rightarrow \mathbf{R}$,  we have $\BE(\phi(X)) \geq  \phi(\BE (X)) $. 
+   \end{Theorem}
+
+\item<2-> \textbf{Convex Function}:  $\phi(x)$ is convex if for any $x, y\in \mathbf{R}$ and $0<t<1$,  $t\phi(x)+(1-t) \phi(y) \geq \phi(tx+(1-t)y)$. For instance, $x^2, |x|, e^x$ are all examples of convex functions. 
+
+\item<3-> One key property of convex function is that given any point $(x_0, \phi(x_0))$, you may find a straight line $g(x)=a+bx$ that is bellow $\phi(x)$ and also passes through $(x_0, \phi(x_0))$ (usually it is the tangent at $x_0$ if the derivative of $\phi(x)$ exists at $x=x_0$). That is, $g(x)\leq \phi(x)$ and $g(x_0)=\phi(x_0)=a+bx_0$.  
+
+
+\item<4->  \textbf{Proof:} Apply the above property for $x_0=\BE(X)$, then we have 
+
+$\BE(\phi(X))\geq \BE(g(X))=a+b \BE(X)=g(\BE(X))=\phi (\BE(X))$.
+         
+\end{itemize}
+}
+
+\subsection{Almost Sure Convergence}
+
+\frame
+{
+  \frametitle{Almost Sure Convergence}
+
+   \begin{itemize}
+       \item<1-> \textbf{Pointwise Convergence} Suppose we have random variables $Z, Z_1, Z_2, \ldots $ on probability triple $(\Omega,\mathcal{F}, \BP)$ such that for each $\omega \in \Omega$, $\lim_{n\rightarrow \infty} Z_n(\omega)= Z(\omega)$. Then we may say that $\{Z_n\}$ converges to $Z$ pointwise, 
+       
+ 
+       \item<2-> This type of convergence is usually unnecessarily strong in probability theory. So a slightly weaker version is more popular and useful: we would only require $Z_n(\omega)$ converges to $Z(\omega)$ with probability one. That is, $\BP(\{\omega \in \Omega: \lim_{n\rightarrow \infty} Z_n(\omega)= Z(\omega) \})=1$. 
+
+
+     \item<3-> \textbf{Almost Sure Convergence} We say that $\{Z_n\}$ converges to $Z$ almost surely (or a.s., or with probability 1), if the above condition holds. And we usually denote it as $\BP(Z_n\rightarrow Z)=1$.
+     
+       \item<4-> \textbf{Example} Consider the uniform measure $(\Omega,\mathcal{F}, \BP)$ on $[0,1]$. Define $Z_n(\omega)=\BI_{[0,\frac{1}{2^n}]} (\omega)$, then for each $\omega>0$, we have $\lim_n Z_n(\omega)=0$ and $\lim_n Z_n (0)=1$. So  $\BP(\lim_{n\rightarrow \infty} Z_n(\omega)= 0)=\BP((0,1])=1$. That is, $\{Z_n\}$ converges to $Z=0$ almost surely (but not pointwise). 
+                
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Almost Sure Convergence: A lemma}
+
+   \begin{itemize}
+       \item<1->[]
+       \begin{Lemma}[5.2.1] 
+       For r.v.s $Z, Z_1, Z_2, \ldots $ such that for each $\varepsilon>0$, $\BP(|Z_n-Z| \geq \varepsilon \  i.o.)=0$. Then $\BP(Z_n\rightarrow Z)=1$. The converse is also true.
+       \end{Lemma}       
+ 
+ \item<2-> \textbf{Proof} (1/2):
+ \begin{align*}
+ P(\{ \omega : Z_n(\omega) \rightarrow Z(\omega) \} ) 
+ &= P(\cap_{\epsilon > 0} \cup_{N=1}^\infty \cap_{n \ge N} |Z_n(\omega) - Z| < \epsilon  ) \\
+ &\ge P(\cap_{\epsilon > 0, \epsilon \in \mathbb{Q}} \cup_{N=1}^\infty \cap_{n \ge N} |Z_n(\omega) - Z| < \epsilon  ) \\
+ &= 1 - P(\cup_{\epsilon > 0, \epsilon \in \mathbb{Q}} \cap_{N=1}^\infty \cup_{n \ge N} |Z_n(\omega) - Z| \ge \epsilon  ) \\
+ &\ge 1 - \sum_{\epsilon > 0, \epsilon \in \mathbb{Q}} \BP(|Z_n-Z| \geq \varepsilon \  i.o.) = 1
+ \end{align*}
+    
+% \item<2-> \textbf{Proof}: Pick $\omega \in \Omega$. $Z_n(\omega) \rightarrow Z(\omega)$ iff $\forall \epsilon > 0$, $\exists N$ such that $n \ge N$ implies $|Z_n(\omega) - Z(\omega)| < \epsilon$.
+% 
+% \item<3-> $Z_n(\omega) \rightarrow Z(\omega)$ iff $\omega \in \bigcup_{N = 1}^{\infty} \bigcap_{n \ge N} \{|Z_n(\omega) - Z(\omega)| < \epsilon\}$
+% 
+% \item<3-> $Z_n(\omega) \rightarrow Z(\omega)$ iff $\omega \in \liminf_{n \to \infty}\{|Z_n(\omega) - Z(\omega)| < \epsilon\} := \{|Z_n(\omega) - Z(\omega)| < \epsilon \text{ a.a}\}$ 
+% 
+% \item<3-> $\BP(Z_n \rightarrow Z) = \BP(\{ \omega \in \Omega :  |Z_n(\omega) - Z(\omega)| < \epsilon \text{ a.a.}\}) = 1 - \BP(|Z_n - Z| \ge \epsilon \text{ i.o.})$
+% First, we can represent the event $\{\omega: Z_n (\omega) \rightarrow Z(\omega)\}$ as: 
+%        
+% $\{ Z_n\rightarrow Z \}=\bigcap_{h=1}^{\infty} \bigcup_{n=1}^{\infty} \bigcap_{k=n}^{\infty} \{ |Z_n-Z| <\frac{1}{h} \} $ (For each $h \in \mathbf{N}$, the events $\{ |Z_n-Z| <\frac{1}{h} \}$ occur almost always). 
+%        
+% \item<3->[-] The complement is $\{ Z_n\not \rightarrow Z \}=\bigcup_{h=1}^{\infty} \bigcap_{n=1}^{\infty} \bigcup_{k=n}^{\infty} \{ |Z_n-Z| \geq \frac{1}{h} \} $ (There is $h\in \mathbf{N}$, the events $\{ |Z_n-Z| \geq \frac{1}{h} \}$ occur infinitely often.)
+%        
+%               \item<4->[-] $\BP(Z_n\not \rightarrow Z)= \BP(\bigcup_{h=1}^{\infty} \bigcap_{n=1}^{\infty} \bigcup_{k=n}^{\infty} \{ |Z_n-Z| \geq \frac{1}{h} \} )$ $\leq \sum_{h=1}^{\infty}  \BP( |Z_n-Z| \geq \frac{1}{h} \ i.o. )=0$.
+%               
+%            \item<5->[-]  Thus $\BP(Z_n\not \rightarrow Z)=0$ and $\BP(Z_n \rightarrow Z)=1$. 
+                              
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Almost Sure Convergence: A lemma}
+
+   \begin{itemize}
+       \item<1->[]
+       \begin{Lemma}[5.2.1] 
+       For r.v.s $Z, Z_1, Z_2, \ldots $ such that for each $\varepsilon>0$, $\BP(|Z_n-Z| \geq \varepsilon \  i.o.)=0$. Then $\BP(Z_n\rightarrow Z)=1$. The converse is also true.
+       \end{Lemma}       
+ 
+\item<2-> \textbf{Proof} (2/2): For the converse, let $A = \{\omega : Z_n(\omega) \to Z(\omega)\}$ and assume $P(A) = 1$. Pick any $\epsilon > 0$.
+
+\begin{align*}
+\BP(|Z_n-Z| \geq \varepsilon \  i.o.) 
+&= 1 - \BP(|Z_n-Z| < \varepsilon \  a.a.) \\
+&= 1 - \BP(|Z_n-Z| < \varepsilon \  a.a. \cap A) \\
+&= 1 - \BP(A) = 0
+\end{align*}
+    
+
+                              
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Almost Sure Convergence and Borel-Cantelli Lemma}
+
+   \begin{itemize}
+       \item<1-> According to the  Borel-Cantelli Lemma: for a sequence of event $A_1, A_2, \cdots$, $\sum_n \BP(A_n) <\infty$ implies $\BP(A_n \ i.o. )=0$. Combining this with the lemma we obtained in previous slide: 
+       
+   \item<2->[]     \begin{Lemma} For r.v.s $Z, Z_1, Z_2, \ldots $ such that for any $\varepsilon>0$, $\sum_n \BP(|Z_n-Z| \geq \varepsilon)<\infty$. Then $\BP(Z_n\rightarrow Z)=1$.   \end{Lemma}       
+
+  \item<3-> \textbf{Example} Let $Z_1, Z_2, \ldots$ be random variables such that $P(Z_n=1)=\frac{1}{2^n}$ and $P(Z_n=0)=1-\frac{1}{2^n}$. Then for $1>\varepsilon>0$, $\BP(|Z_n|\geq \varepsilon)=\frac{1}{2^n}$ and $\sum_n \BP(|Z_n|\geq \varepsilon)=1<\infty$, so we must have $Z_n\rightarrow 0$ almost surely. 
+  
+  
+  \item<4-> \textbf{Note}  The converse of this lemma is not necessarily true. For instance, consider $Z_1, Z_2,\ldots$ defined on $([0,1],\mathcal{M}, \lambda)$, $Z_n(\omega)=\BI_{[0,\frac{1}{n}]} (\omega)$.                              
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Almost Sure Convergence}
+
+   \begin{itemize}
+       \item<1-> We say that $\{Z_n\}$ converges to $Z$ almost surely (or a.s., or with probability 1), if $\BP(\{\omega: \lim_{n\rightarrow \infty} Z_n(\omega)= Z(\omega) ,\omega \in \Omega\})=1$ \newline
+     
+       \item<2->$\BP(Z_n\rightarrow Z)=1$ is equivalent to
+       
+       For each $\varepsilon>0$, $\BP(|Z_n-Z| \geq \varepsilon \  i.o.)=0$ (or $\BP(|Z_n-Z| < \varepsilon \  a.a.)=1$) \newline
+       
+       
+       \item<3-> For r.v.s. $Z, Z_1, Z_2, \ldots $, we have that $\varepsilon>0$, $\sum_n \BP(|Z_n-Z| \geq \varepsilon)<\infty$ implies $\BP(Z_n\rightarrow Z)=1$ by the Borel-Cantelli lemma.  
+                
+\end{itemize}
+}
+
+\subsection{Convergence in Probability}
+
+\frame
+{
+  \frametitle{Convergence in Probability}
+
+   \begin{itemize}
+     \item<1-> \textbf{Convergence in Probability} For r.v.s. $Z, Z_1, Z_2, \ldots$, we say that $\{Z_n\}$ converges to $Z$ in probability, if for all $\varepsilon>0$, $\BP(|Z_n-Z|\geq \varepsilon) \rightarrow 0$ as $n\rightarrow \infty$. 
+     
+      
+      \item<2-> \textbf{Example} Let $Z_1, Z_2, \ldots$ be random variables such that $P(Z_n=1)=\frac{1}{2^n}$ and $P(Z_n=0)=1-\frac{1}{2^n}$. Then for $1>\varepsilon>0$, $\BP(|Z_n|\geq \varepsilon)=\frac{1}{2^n}\rightarrow 0$, so we must have $Z_n\rightarrow 0$ in probability. 
+      
+   \item<3->[]     \begin{Proposition} Almost Sure Convergence implies convergence in probability.  \end{Proposition}       
+
+  \item<4-> \textbf{Proof} If $\{Z_n\}$ converges to $Z$ almost surely, then for each $\varepsilon>0$, $\BP(|Z_n-Z| \geq \varepsilon \  i.o.)=0$. That is, $\BP(\limsup_n \{|Z_n-Z| \geq \varepsilon\})=0$.  
+    
+    \item<5->[-] $0\leq \liminf_n \BP(|Z_n-Z| \geq \varepsilon )\leq \limsup_n \BP(|Z_n-Z| \geq \varepsilon) \leq \BP(\limsup_n \{|Z_n-Z| \geq \varepsilon\})$=0. 
+    
+     \item<6->[-]  Thus, $\lim_n \BP(|Z_n-Z| \geq \varepsilon)=0$,  $\{Z_n\}$ converges to $Z$ in probability,.  
+                                
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Convergence in Probability and Almost Sure Convergence}
+
+	On the other hand, even if we know $\BP(|Z_n-Z| \geq \varepsilon) \to 0$, we still have no idea regarding the probability of $\{ |Z_n-Z| \geq \varepsilon \ i.o. \}$ is greater than 0. 
+	\newline
+		
+	If $\BP(|Z_n-Z| \geq \varepsilon)$ went to $0$ fast enough, then the $\sum_n \BP(|Z_n-Z| \geq \varepsilon) < \infty$, and we could invoke Borel-Cantelli. If it goes to $0$ slowly, then we can come up with counter-examples:       
+
+}
+
+\frame
+{
+  \frametitle{Convergence in Probability and Almost Sure Convergence}
+
+   \begin{itemize}
+     
+\item<2-> For $n \in \mathbb{N}$ let $Z_n$ be such that $\BP(Z_n = 1) = 1 - \BP(Z_n = 0) = \frac{1}{n}.$ Also, suppose these r.v.s are independent. 
+   
+\item<3-> Pick $1 > \epsilon > 0$. Then $\BP(|Z_n - 0| > \epsilon) = \BP(Z_n = 1) = n^{-1} \to 0$. So it converges *in probability*.
+
+\item<3-> On the other hand, $\sum_n \BP(|Z_n - 0| > \epsilon) = \infty$, so by the second Borel-Cantelli lemma, $\BP(|Z_n| > \epsilon \text{ i.o.} ) = 1$. Not only does it not converge almost surely to $0$, but it converges to $0$ almost nowhere!
+                                      
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Convergence in Probability and Almost Sure Convergence}
+
+   \begin{itemize}
+     
+   \item<2-> \textbf{Example} Consider the uniform measure $([0,1],\mathcal{M}, \lambda)$ and define 
+      $Z_1=\BI_{[0,1/2)}$,$Z_2=\BI_{[1/2,1]}$, 
+      
+      $Z_3=\BI_{[0,1/4)}$,$Z_4=\BI_{[1/4,1/2)}$,$Z_5=\BI_{[1/2,3/4)}$, $Z_6=\BI_{[3/4,1]}$,
+      
+      $Z_7=\BI_{[0,1/8)}$,$Z_8=\BI_{[1/8,2/8)}$,$\ldots$, $Z_{14}=\BI_{[7/8,1]},$
+      
+      $\ldots $
+      
+    \item<3->[-] In general $Z_n = 1_{\left[\frac{k}{2^m}, \frac{k+1}{2^m} \right)}$ where $m = \floor{\log_2(n + 1)}$ and $k = n + 1 - 2^m$
+      
+    \item<3->[-] $\{Z_n\}$ converges to $0$ in probability because $2^{- \floor{\log_2(n + 1)}} \to 0$ because $2^{ \floor{\log_2(n + 1)}} \to \infty$.
+    
+    \item<4->[-] But $\limsup_{n \to \infty} \{|Z_n| > \epsilon\} = \bigcap_{a=1}^ \infty \bigcup_{n \ge a} \left[\frac{k}{2^m}, \frac{k+1}{2^m} \right) = \bigcap_{a=1}^ \infty [0,1]$.
+    
+    
+    
+    \item<5->[-] For each $\omega$, the sequence $Z_1(\omega), Z_2(\omega),\ldots$ contains infinitely number of $1$s. 
+      
+      
+          
+                                      
+\end{itemize}
+}
+
+\subsection{Law of Large Numbers }
+
+\frame
+{
+  \frametitle{Weak Law of Large Numbers Version 1}
+
+   \begin{itemize}
+      \begin{Theorem}[WLLN V1] For a sequence of independent random variables $X_1, X_2,\ldots$ with the same mean $\mu$ and finite variance bounded by $\sigma^2$, define $S_n=X_1+X_2+\cdots +X_n$, then $S_n/n$ converges to $\mu$ in probability.
+      
+   \end{Theorem}
+      
+      \item<2-> \textbf{Proof} We need to prove that, for any $\varepsilon>0$, $\lim_n \BP(|S_n/n-\mu|\geq \varepsilon)=0$. 
+      
+
+      
+           \item<3->[-]  Since $\BE(S_n/n)=\sum_{i=1}^n \BE(X_i)/n=\mu$, by Chebychev's inequality, we have:
+           
+           $$\BP(|\frac{S_n}{n}-\mu|\geq \varepsilon) \leq \frac{\BV(S_n/n)}{\varepsilon^2} =\frac{\sum_{i=1}^n \BV(X_i)}{n^2 \varepsilon^2} = \frac{\sigma^2}{n\varepsilon^2}\rightarrow 0$$
+           
+     \item<4->\textbf{Note} Since $\sum_n \frac{1}{n}=\infty$, the above proof does not suggest that  $S_n/n$ converges to $\mu$ almost surely.
+      
+                                      
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Strong Law of Large Numbers Version 1}
+
+   \begin{itemize}
+      \begin{Theorem}[SLLN V1] For a sequence of independent random variables $X_1, X_2,\ldots$ with the same mean $\mu$ and bounded finite fourth central moments  ($\BE(X_i-\mu)^4\leq a < \infty)$, define $S_n=X_1+X_2+\cdots +X_n$, then $S_n/n$ converges to $\mu$ almost surely.
+      
+   \end{Theorem}
+      
+      \item<2-> \textbf{Proof} Without loss of generality, let us assume that $\mu=0$ (otherwise we can set $X'_i=X_i-\mu$). 
+      
+      \item<3->[-] We want to show that, for any $\varepsilon>0$, $\sum_n \BP(|S_n/n|\geq \varepsilon)<\infty$, and then invoke BCL. Note that  
+      
+             $$\BP(|\frac{S_n}{n}|\geq \varepsilon)= \BP(S_n^4 \geq n^4 \varepsilon^4)  \leq \frac{\BE(S_n^4)}{n^4\varepsilon^4}$$
+             
+       If we can show that, $\BE(S_n^4) \leq K n^2$, where $K$ is a constant, then $\sum_n \BP(|S_n/n|\geq \varepsilon)\leq K\epsilon^{-4} \sum_n \frac{1}{n^2}<\infty,$ and we should have $S_n/n$ converges to $\mu$ almost surely.
+                 
+                                      
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Strong Law of Large Number Version 1: continued}
+
+\begin{itemize}
+      
+      \item<1-> \textbf{Proof: continued} As $S_n=X_1+X_2+\cdots +X_n$, the expansion of $S_n^4$ would contains four different terms: 1)  $X_i^4$, whose expectation is bounded by constant $a$; 2) $X_i (X_j^3)$, whose expectation equals 0 as we assume $\mu=0$; 3) $X_i X_j X_k^2$, whose expectation also equals 0. 4) $X_i^2 X_j^2$. 
+      
+      \item<2->[-] For the expectation of $X_i^2 X_j^2$ ($i\neq j$). Note that as $X^2\leq X^4+1$ (considering $X>1$ and $X\leq 1$), we have $\BE X_i^2 \leq \BE X_i^4+1\leq a+1$, so $\BE(X_i^2 X_j^2)\leq (a+1)^2$. 
+            
+      \item<3->[-] Furthermore, there are $n$ different terms in the form of $X_j^4$ in the expansion of $S_n$, and ${4 \choose 2}{n \choose 2}=3n(n-1)$ different terms in the form of $X_i^2X_j^2$. Thus:
+      
+      $$\BE(S_n^4)= \sum_i \BE (X_i^4)+\sum_{i\neq j} \BE(X_i^2 X_j^2)\leq n a+ 3n(n-1) (a+1)^2 \leq Kn^2.$$      
+             
+             We then have $S_n/n$ converges to $\mu$ almost surely.         
+                                      
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Relax the Conditions in the Law of Large Number}
+
+\begin{itemize}
+      
+      \item<1-> In the discussion above, to ensure the law of large numbers, we required that $X_i$s are independent random variables with finite high-order moments. 
+      
+%      \item<2-> One way to relax this condition is to allow for weak-dependence. As long as the second moments of $S_n$ are still on the order of $n$, a similar proof would still be valid.
+      
+      \item<2-> One way to relax this condition is to only require the first moment to be finite. In this situation, we would need to add an extra condition: that the $X_i$s are identically distributed (in addition to independent). 
+      
+      \item<3-> \textbf{Identically Distributed:}  A collection of random variable $\{X_{\alpha}\}_{\alpha\in I}$ is identically distributed if for any measurable function $f$, the expectation $\BE(f(X_{\alpha}) )$ is the same for all $\alpha \in I$. This condition is equivalent to: for any $x \in \mathbf{R}$, $\BP(X_{\alpha}\leq x)$ does not depend on $\alpha$.   
+      
+      \item<4-> \textbf{i.i.d.:}  A collection of random variable $\{X_{\alpha}\}_{\alpha\in I}$ are i.i.d. if they are independent and identically distributed. 
+                                      
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Strong Law of Large Number Version 2}
+
+   \begin{itemize}
+   \item<1->[]   \begin{Theorem}[SLLN V2] Let $X_1, X_2,\ldots$be a sequence of i.i.d. random variables with a finite mean $\mu$. Define $S_n=X_1+X_2+\cdots +X_n$. Then $S_n/n$ converges to $\mu$ almost surely.
+      
+   \end{Theorem}
+   
+      \item<2->[]   \begin{Corollary}[Weak Law of Large Number (WLLN) V2] Let $X_1, X_2,\ldots$be a sequence of i.i.d. random variables with a finite mean $\mu$. Define $S_n=X_1+X_2+\cdots +X_n$. Then $S_n/n$ converges to $\mu$ in probability.
+      
+   \end{Corollary}
+      
+      
+      \item<3->[] The second version of WLLN follows from the fact that Almost Sure Convergence implies convergence in probability. 
+      
+                 
+                                      
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof to Strong Law of Large Number Version 2: Part I}
+
+   \begin{itemize}
+   \item<1-> First, without loss of generality, we may assume that $X>0$. Otherwise, we can let $X_i=X_i^+-X_i^-$, and apply the law of large number to $X_i^+$ and $X_i^-$ respectively. 
+   
+      \item<2->[-] Second, to prove almost sure convergence, the most reliable route is to use Chebchev's inequality to obtain an upper bound of $\BP( |S_n/n-\mu|\geq \varepsilon)$ and then apply  Borel-Cantelli Lemma to show that the probability of event $\{|S_n/n-\mu|\geq \varepsilon\ i.o.\}$ equals 0. However, the condition of applying Chebchev's inequality is that the variance of $X_i$ exists. For this purpose, we need to construct a truncated version of $X_i$. 
+                                            
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof to Strong Law of Large Number Version 2: Part II}
+
+   \begin{itemize}
+   \item<1-> Let $Y_i=X_i \BI_{X_i\leq i}$. Then $0\leq Y_i \leq i$, $\BE(Y_i^k) \leq i^k< \infty$ for any $k$.
+   
+    \item<2->[]\begin{Lemma} Define $T_n=Y_1+\cdots+Y_n$, if $T_n/n$ converges to $\mu$ almost surely, $S_n/n$ also converges to $\mu$ almost surely \end{Lemma} 
+    
+    \item<3-> \textbf{Proof:} We only need to show that $(T_n-S_n)/n \rightarrow 0$ almost surely. 
+    
+         \item<4->[-]  As $\sum_{k=1}^{\infty} \BP(X_k\neq Y_k)=\sum_{k=1}^{\infty} \BP (X_k>k) \leq \sum_{k=1}^{\infty} \BP (X_1\geq k)\leq \BE(X_1)=\mu<\infty$ (see Proposition 4.2.9), by the Borel-Cantelli Lemma, $\BP(X_k\neq Y_k\ i.o.)=0$. Thus $\BP(X_k-Y_k=0\ a.a)=1$.
+         
+         \item<5->[-]   For any $\omega\in \{\omega: X_k(\omega)-Y_k(\omega)=0\ a.a \}$, there is an $N \in \mathbf{N}$ such that for any $n>N$, $X_n(\omega)=Y_n(\omega)$. Correspondingly, for $n>N$, $(T_n(\omega)-S_n(\omega))/n=\sum_{i=1}^N (Y_i(\omega)-X_i (\omega) )/n \rightarrow 0$ as $n\rightarrow \infty$.  Thus $\BP (\lim_n (T_n-S_n)/n=0)\leq \BP(X_k-Y_k=0\ a.a)=1$.
+                                      
+\end{itemize}
+}
+
+\section{Theory of Convergence}
+
+\subsection{Convergence Almost Surely}
+
+\subsection{Convergence in Probability}
+
+\frame
+{
+  \frametitle{Convergence Almost Surely and Convergence in Probability}
+
+   \begin{itemize}
+       \item<1-> We say that $\{Z_n\}$ converges to $Z$ almost surely (or a.s., or with probability 1), if $\BP(\{\omega \in \Omega : \lim_{n\rightarrow \infty} Z_n(\omega)= Z(\omega)\})=1$. This definition is equivalent to $\BP(|Z_n-Z| \geq \varepsilon \  i.o.)=0$ (or $\BP(|Z_n-Z| < \varepsilon \  a.a.)=1$)  for each $\varepsilon>0$,     
+       
+       \item<1-> By the (first) Borel-Cantelli Lemma, for r.v.s. $Z, Z_1, Z_2, \ldots $, if for each $\varepsilon>0$, $\sum_n \BP(|Z_n-Z| \geq \varepsilon)<\infty$, then $\BP(Z_n\rightarrow Z)=1$.  \newline 
+       
+         \item<2-> We say that $\{Z_n\}$ converges to $Z$ in probability, if for all $\varepsilon>0$, $\BP(|Z_n-Z|\geq \varepsilon) \rightarrow 0$ as $n\rightarrow \infty$. \newline
+         
+        \item<3->  One key approach to prove convergence almost surely/ in probability is to apply Markov's  (or Chebychev's ) inequality to obtain an upper bound of $\BP(|Z_n-Z|\geq \varepsilon)$, and to show  $\sum_n \BP(|Z_n-Z| \geq \varepsilon)<\infty$ (for convergence almost surely) or  $\BP(|Z_n-Z|\geq \varepsilon) \rightarrow 0$ (for convergence in probability). 
+
+                
+\end{itemize}
+}
+
+\subsection{Law of Large Numbers }
+
+\frame
+{
+  \frametitle{Weak and Strong Laws of Large Numbers Version 1}
+
+   \begin{itemize}
+      \item<1->[]\begin{Theorem}[WLLN V1] For a sequence of independent random variables $X_1, X_2,\ldots$ with the same mean $\mu$ and finite variance bounded by $\sigma^2$, define $S_n=X_1+X_2+\cdots +X_n$. Then $S_n/n$ converges to $\mu$ in probability.
+      
+   \end{Theorem}
+      
+        \item<1->[]    \begin{Theorem}[SLLN V1] For a sequence of independent random variables $X_1, X_2,\ldots$ with the same mean $\mu$ and bounded finite fourth central moments  ($\BE(X_i-\mu)^4\leq a \leq \infty)$, define $S_n=X_1+X_2+\cdots +X_n$, then $S_n/n$ converges to $\mu$ almost surely.
+      
+   \end{Theorem}
+   
+                                      
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Strong Laws of Large Numbers Version 2}
+
+   \begin{itemize}
+   \item<1->[]   \begin{Theorem}[SLLN V2] For a sequence of i.i.d. random variables $X_1, X_2,\ldots$ with the finite mean $\mu$, define $S_n=X_1+X_2+\cdots +X_n$; then $S_n/n$ converges to $\mu$ almost surely.
+      
+   \end{Theorem}
+   
+      \item<2->[]   \begin{Corollary}[WLLN V2] For a sequence of i.i.d. random variables $X_1, X_2,\ldots$ with the finite mean $\mu$, define $S_n=X_1+X_2+\cdots +X_n$; then $S_n/n$ converges to $\mu$ in probability.
+      
+   \end{Corollary}
+      
+      
+      \item<3->[] The second version of WLLN follows from the fact that convergence almost surely implies convergence in probability. 
+      
+                 
+                                      
+\end{itemize}
+}
+
+\frame
+{
+\frametitle{Proof of SLLN V2: Part I}
+
+We now resume the proof to SLLN2 (started last lecture). 
+\newline
+
+If you didn't show this on your own after last lecture, let's do Proposition 4.2.9: if $X \ge 0$, then $\sum_{k=1}^{\infty} \BP(X \ge k) = E\floor{X}$.
+\newline
+
+\begin{align*}
+\sum_{k=1}^{\infty} \BP(X \ge k) &= \sum_{k=1}^{\infty} \sum_{l=1}^{\infty} \BP( k + l > X \ge k+l-1) \\
+&= \sum_{l=1}^{\infty} l \BP( 1 + l > X \ge 1+l-1) \\
+&= \sum_{l=1}^{\infty} l \BP( \floor{X} = l) \\
+&= \BE[\floor{X}]
+\end{align*}
+}
+
+\frame
+{
+  \frametitle{Proof OF SLLN V2: Part I}
+
+   \begin{itemize}
+   \item<1-> First, without loss of generality, we may assume that $X\geq 0$. Otherwise, we can let $X_i=X_i^+-X_i^-$, and apply the law of large number to $X_i^+$ and $X_i^-$ respectively. 
+   
+      \item<2->[-] Second, to prove almost sure convergence, the most reliable route is to use Chebchev's inequality to obtain an upper bound of $\BP( |S_n/n-\mu|\geq \varepsilon)$ and then apply the Borel-Cantelli lemma to show that the probability of event $\{|S_n/n-\mu|\geq \varepsilon\ i.o.\}$ equals 0. 
+	      
+      \item<3->[-] However, the condition of applying Chebchev's inequality is that the variance of $X_i$ exists. For this reason, we need to construct a truncated version of $X_i$. 
+                                            
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof OF SLLN V2: Part II}
+
+   \begin{itemize}
+   \item<1-> Let $Y_i=X_i \BI_{X_i\leq i}$. Then $0\leq Y_i\leq i, Y_i\leq X_i$, $\BE(Y_i^k) \leq i^k< \infty$ for any $k$.
+   
+    \item<2->[]\begin{Lemma} Define $T_n=Y_1+\cdots+Y_n$, if $T_n/n$ converges to $\mu$ almost surely, $S_n/n$ also converges to $\mu$ almost surely \end{Lemma} 
+    
+    \item<3-> \textbf{Proof:} We only need to show that $(T_n-S_n)/n \rightarrow 0$ almost surely. 
+    
+         \item<4->[-]  As $\sum_{k=1}^{\infty} \BP(X_k\neq Y_k)=\sum_{k=1}^{\infty} \BP (X_k>k) \leq \sum_{k=1}^{\infty} \BP (X_1\geq k)\leq \BE(X_1)=\mu<\infty$ (see Proposition 4.2.9). By the Borel-Cantelli Lemma, $\BP(X_k\neq Y_k\ i.o.)=0$. Thus $\BP(X_k-Y_k=0\ a.a)=1$.
+         
+         \item<5->[-]   For any $\omega\in \{\omega: X_k(\omega)-Y_k(\omega)=0\ a.a \}$, there is an $N \in \mathbf{N}$ so that for any $n>N$, $X_n(\omega)=Y_n(\omega)$. Correspondingly, for $n>N$, $(T_n(\omega)-S_n(\omega))/n=\sum_{i=1}^N (Y_i(\omega)-X_i (\omega) )/n \rightarrow 0$ as $n\rightarrow \infty$.  Thus $\BP (\lim_n (T_n-S_n)/n=0)\geq \BP(X_k-Y_k=0\ a.a)=1$.
+                                      
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof OF SLLN V2: Part III}
+
+   \begin{itemize}
+   \item<1-> Another trick we would like to use is to focus on a subsequence. 
+       
+    \item<2->[]\begin{Lemma} For $\alpha>1$, let $a_k=\left \lfloor{\alpha^k}\right \rfloor$, the greatest integer less than or equal to $\alpha^k$. If for any $\alpha>1$, $T_{a_n}/a_n$ converges to $\mu$ almost surely, then $T_n/n$ also converges to $\mu$ almost surely. \end{Lemma}
+        
+    \item<3-> \textbf{Proof:} For any $k$, we can find $n_k = n$ such that $a_n\leq k < a_{n+1}$:
+    
+    $\frac{a_n}{a_{n+1}}\frac{T_{a_n}}{a_{n}}= \frac{T_{a_n}}{a_{n+1}} \leq \frac{T_{k}}{k}\leq \frac{T_{a_{n+1}}}{a_{n}} = \frac{a_{n+1}}{a_{n}}\frac{T_{a_{n+1}}}{a_{n+1}}$
+    
+%    \item<4->[-] Pick $\omega in \{|T_{a_n}/a_n-\mu| < \varepsilon \ a.a.\}$. Take $n \to \infty$. Then
+   
+  \item<4-> [-] As $k\rightarrow \infty$, $\frac{a_n}{a_{n+1}}\rightarrow \frac{1}{\alpha}$ and $\frac{a_{n+1}}{a_{n}}\rightarrow \alpha$. 
+
+  \item<5->[-] Goal:       $\mu - \varepsilon \le \frac{\mu}{(1+\delta)\alpha} \le \frac{a_n}{a_{n+1}}\frac{T_{a_n}}{a_{n}} \leq \frac{T_{k}}{k} \leq  \frac{a_{n+1}}{a_{n}}\frac{T_{a_{n+1}}}{a_{n+1}} \le \mu(1+\delta)\alpha < \mu + \varepsilon$
+  
+  %Thus, given any $\varepsilon>0$, it would be possible to choose $\alpha$ so that for large enough $k$,  $\frac{a_n}{a_{n+1}} \mu> \mu-\epsilon$ and  $\frac{a_{n+1}}{a_{n}} \mu<\mu+\epsilon$ 
+
+
+%  
+%    \item<5-> [-] As $T_{a_n}/a_n$ converges to $\mu$ almost surely, $\BP(|T_{a_n}/a_n-\mu| < \varepsilon \ a.a. )=1$, combing with the above result, we can show that $\BP(|T_{n}/n-\mu|< 2\varepsilon \ a.a.)=1$. Thus $T_n/n$ converges to $\mu$ almost surely.
+                                            
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof OF SLLN V2: Part III (continued)}
+
+   \begin{itemize}
+        
+  \item<1->[-] Goal:       $\mu - \varepsilon \le \frac{\mu}{(1+\delta)\alpha} \le \frac{a_n}{a_{n+1}}\frac{T_{a_n}}{a_{n}} \leq \frac{T_{k}}{k}\leq  \frac{a_{n+1}}{a_{n}}\frac{T_{a_{n+1}}}{a_{n+1}} \le \mu(1+\delta)\alpha < \mu + \varepsilon$
+  
+  \item<2->[-] Pick $\varepsilon > 0$. Pick $\alpha > 1$ so that $\mu\alpha^2 < \mu + \varepsilon$. Then pick $\delta$ such that $(1 + \delta) < \alpha$. These two together imply $\mu(1+\delta)\alpha < \mu + \varepsilon$.
+ 
+  \item<3->[-] Pick $N_1$ such that $n > N_1$ implies $a_{n+1}/a_n < \alpha(1+\delta)^{1/2}$. Pick $N_2$ such that $n > N_2$ implies $T_{a_{n+1}}/a_{n+1} < \mu(1+\delta)^{1/2}$. Pick $N_3$ such that $n > N_3$ implies $T_{a_{n}}/a_{n} > \mu / (1+\delta)^{1/2}$
+%  $\frac{a_{n+1}}{a_{n}} < \alpha(1+\delta)$
+  %Thus, given any $\varepsilon>0$, it would be possible to choose $\alpha$ so that for large enough $k$,  $\frac{a_n}{a_{n+1}} \mu> \mu-\epsilon$ and  $\frac{a_{n+1}}{a_{n}} \mu<\mu+\epsilon$ 
+  
+
+
+%  
+%    \item<5-> [-] As $T_{a_n}/a_n$ converges to $\mu$ almost surely, $\BP(|T_{a_n}/a_n-\mu| < \varepsilon \ a.a. )=1$, combing with the above result, we can show that $\BP(|T_{n}/n-\mu|< 2\varepsilon \ a.a.)=1$. Thus $T_n/n$ converges to $\mu$ almost surely.
+                                            
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof OF SLLN V2: Part IV}
+
+   \begin{itemize}
+   \item<1-> Here we will show that, for  $a_k=\left \lfloor{\alpha^k}\right \rfloor$ ($\alpha>1$), $T_{a_n}/a_n$ converges to $\mu$ almost surely. 
+       
+        
+    \item<2->[-] First, as $Y_n=X_n \BI_{X_n\leq n}$, and $X_i$s are i.i.d. random variables. $\BE(Y_n)=\BE(X_n \BI_{X_n\leq n} )=\BE(X_1 \BI_{X_1\leq n} )\rightarrow \BE(X_1)=\mu$ by the monotone convergence theorem.  
+    
+        \item<3->[-]  Second, as $n\rightarrow \infty$, $a_n\rightarrow \infty$, $\BE(T_{a_n}) /a_n=\sum_{i=1}^{a_n} \BE(Y_i)/a_n \rightarrow \mu $. Thus, we only need to show  $ (T_{a_n}-\BE(T_{a_n}) )/a_n \rightarrow 0$ almost surely. 
+        
+                \item<4->[-]  Our goal is then to verify that for any $\varepsilon >0$
+                
+                $$\sum_{n=1}^{\infty} \BP\left( \left| \frac{T_{a_n}-\BE(T_{a_n})}{a_n} \right|\geq \varepsilon\right)\leq \sum_{n=1}^{\infty}\frac{\BV(T_{a_n})}{a_n^2 \varepsilon^2}<\infty$$
+                  
+                                                
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof OF SLLN V2: Part V}
+
+   \begin{itemize}
+   \item<1-> To show $\sum_{n=1}^{\infty}\frac{\BV(T_{a_n})}{a_n^2 \varepsilon^2}<\infty$,  note that:
+   
+   \begin{align*} \BV(T_{a_n})& =\sum_{k=1}^{a_n} \BV(Y_k) \leq \sum_{k=1}^{a_n} \BE(Y_k^2) \\ & = \sum_{k=1}^{a_n} \BE(X_k^2 \BI_{X_k\leq k})= \sum_{k=1}^{a_n} \BE(X_1^2 \BI_{X_1\leq k}) \leq a_n \BE(X_1^2 \BI_{X_1\leq a_n} ) \end {align*} 
+       
+        
+    \item<2->[-] So we have 
+    
+    $$\sum_{n=1}^{\infty}\frac{\BV(T_{a_n})}{a_n^2 \varepsilon^2}\leq \sum_{n=1}^{\infty} \frac{ \BE(X_1^2 \BI_{X_1\leq a_n} )}{a_n \varepsilon^2} = \frac{1}{\varepsilon^2} \BE(X_1^2 \sum_{n=1}^{\infty} \frac{1}{a_n}  \BI_{a_n\geq X_1} )$$
+    
+    
+        
+        \item<3->[-] We will show that $\sum_{n=1}^{\infty} \frac{1}{a_n}  \BI_{a_n\geq x} \leq \frac{2/x}{1-\alpha^{-1}}$, so that 
+        $$\BE(X_1^2 \sum_{n=1}^{\infty} \frac{1}{a_n}  \BI_{a_n\geq X_1} )\leq \BE(X_1^2  \frac{2/X_1}{1-\alpha^{-1}} )=\BE(\frac{2X_1}{1-\alpha^{-1}})=\frac{2\mu}{1-\alpha^{-1}}<\infty$$
+        
+                                                        
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof OF SLLN V2: Part VI}
+
+   \begin{itemize}
+   \item<1-> We still need to show that $\sum_{n=1}^{\infty} \frac{1}{a_n}  \BI_{a_n\geq x} \leq \frac{2/x}{1-\alpha^{-1}}$ for $a_k=\left \lfloor{\alpha^k}\right \rfloor$ ($\alpha>1$). 
+     
+     \item<2-> We can verify that $a_n\geq \alpha^n/2$, then 
+     
+     \begin{align*}
+     \sum_{n=1}^{\infty} \frac{1}{a_n}\BI_{a_n\geq x} &  =\sum_{a_n\geq x} \frac{1}{a_n} \leq \sum_{\alpha^n \geq x} \frac{1}{a_n}  \leq \sum_{\alpha^n \geq x} \frac{2}{\alpha^n } \\ 
+     & \le \sum_{k=0}^{\infty} \frac{2}{\alpha^{k}x } \\
+     &=\frac{2/x}{ 1-\alpha^{-1}} 
+     \end{align*}
+%\leq \sum_{k=0}^{\infty} \frac{2}{\alpha^{\log_{\alpha} x+k} }
+                                                               
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proof OF SLLN V2: Part VII}
+
+   \begin{itemize}
+   \item<1-> \textbf{Summary} We first assume $X\geq 0$, then we define $Y_i=X_i \BI_{X_i\leq i}$, then for $\alpha>0$, we define the index of a subsequence as $a_k=\left \lfloor{\alpha^k}\right \rfloor$. 
+   
+      \item<2->[1)] We show that $ (T_{a_n}-\BE(T_{a_n}) )/a_n \rightarrow 0$ almost surely,
+      
+       \item<3->[2)] $T_{a_n}/a_n \rightarrow \mu$ almost surely.  
+
+          \item<4->[3)]  $T_{n}/n \rightarrow \mu$ almost surely.  
+          
+                    \item<5->[4)]  $S_{n}/n \rightarrow \mu$ almost surely.  
+                    
+                          \item<6->[5)] For general $X$, $\sum_{i=1}^n X_{i}^+/n \rightarrow \BE(X^+)$ and $\sum_{i=1}^n  X_{i}^-/n \rightarrow \BE(X^-)$ almost surely, then $ \sum_{i=1}^nX_{i}/n \rightarrow \mu$ almost surely.                                                                 
+\end{itemize}
+}
+
+\end{document}

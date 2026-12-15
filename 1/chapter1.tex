@@ -1,0 +1,131 @@
+%\documentclass{beamer}
+\documentclass[handout]{beamer}
+%\usepackage{beamerthemesplit} %// Activate for custom appearance
+\usetheme{Boadilla}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{resizegather}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\newtheorem{Proposition}[theorem]{Proposition}%
+\newcommand{\BP}{\mathbf{P}}
+\newcommand{\BE}{\mathbf{E}}
+\newcommand{\BI}{\mathbf{1}}
+\newcommand{\BV}{\mathbf{Var}}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems}
+\newtcbtheorem[number within=section]{mytheo}{}%
+{colback=green!5,colframe=green!35!black,fonttitle=\bfseries}{th}
+
+\setbeamertemplate{theorems}[numbered]
+
+\title{STAT 7200}
+ \subtitle{Introduction to Advanced Probability \newline Chapter 1: The Need for Measure Theory}
+\author{Taylor R. Brown}
+\institute{}
+\date{}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\section[Outline]{}
+\frame{\tableofcontents
+``A First Look at Rigorous Probability Theory" (Jeffrey Rosenthal) Section 1
+}
+
+\section{Not Every Subset Has a Probability!}
+
+\subsubsection{What is a ``Reasonable" Probability Measure?}
+
+\frame
+{
+  \frametitle{What is a ``Reasonable" Probability Measure? }
+
+   \begin{itemize}
+   
+ 
+  \item<1-> \textbf{Uniform Measure over [0,1]}  Let $X\sim Unif ([0,1])$, a uniform measure over [0,1]. Then one question is, for any subset $A\subseteq [0,1]$, can we define the probability $P(A)=P(X\in A)$?
+  
+ \item<2-> First, as [0,1] contains all outcomes, we expect $P([0,1])=1$. 
+
+ 
+ 
+ \item<3-> Second, as the word ``uniform" suggests, each $x$ has an ``equal chance" to be a realization of $X$. We would then conclude the probability that $X$ equals any particular number is $0$. This ``uniform" principle also implies that, for any set $A$ of the form $[a,b], (a,b), [a,b), or (a, b]$, we have $P( A)=b-a$.
+ 
+ 
+\item<4-> Third, if we ask what is the probability that the value of $X$ falls into one or more disjoint intervals, naturally the answer should be the sum of probabilities of each intervals. This leads to the requirement known as ``finite additivity":
+  
+$P(A\cup B)=P(A)+P(B)$ when $A \cap B = \emptyset$
+  \end{itemize}
+}
+
+\frame
+{
+  \frametitle{What is a ``Reasonable" Probability Measure?: Continued }
+
+   \begin{itemize}
+   
+ 
+  
+ \item<1-> Fourth, we would like to extend  ``finite additivity" to ``countable additivity" to account for the problems like:
+ 
+ $1=P([0,1])=P({0}\cup [1,\frac{1}{2}]\cup (\frac{1}{2}, \frac{1}{4}]\cup (\frac{1}{4},\frac{1}{8}] \cup \cdots )$
+
+ 
+ 
+ \item<2-> Fifth, however, we could not expect ``uncountable additivity." If this was true: we would encounter blatant paradoxes: $1=P([0,1])=P(\cup_{x \in [0,1]} \{x\}) =\sum_{x\in [0,1]} P(\{x\})=0$.
+ 
+  \item<3-> Sixth, the ``uniform" would also suggest that if we ``shift" any subset of [0,1] by a fixed amount, the probability of the shifted subset should equal the probability of the original subset. That is, for $A\subseteq [0,1]$ and $0 \le r < 1$, if we define its $r-shift$ as $A\oplus r=\{a+r: a\in A, a+r\leq 1\} \cup\{a+r-1: a\in A, a+r> 1\} $. Then $P(A\oplus r)=P(A)$
+
+  
+  \item<4-> However, it turns out that there is a contradiction if we assume {\bf all} sets get a probability. 
+  
+    \end{itemize}
+}
+
+\subsubsection{A Proof By Contradiction}
+
+\frame
+{
+  \frametitle{A Proof By Contradiction}
+
+   \begin{itemize}
+
+      
+   \item[]<1-> \begin{Proposition}[1.2.6] Let $A \subseteq [0,1]$. It is impossible to define $P(A)$ that satisfies:  
+   
+   1) for interval $A$ in the forms of $[a,b], (a,b), [a,b),(a, b]$, $P( A)=b-a$; 
+   
+   2) countable additivity: $P(\cup_{n=1}^{\infty} A_n)=\sum_{n=1}^{\infty} P(A_n)$ if all $A_n$ are disjoint. 
+   
+   3) $P(A\oplus r)=P(A)$. \end{Proposition} 
+      \item<2->\textbf{Proof} Assume to the contrary that it is possible to define such a probability measure. Here we define an equivalence relation on [0,1]: $x\sim y$ if and only if  $x-y$ is a rational number. This equivalence relation would induce a partition on [0,1]. 
+      
+      \item<3-> By the Axiom of Choice, define $H \subseteq [0,1]$ by picking exactly one element from each disjoint subset in the partition. We assume $0\not\in H$ as we can always replace it with $0.5$ ($0\sim 0.5$). 
+       
+  \end{itemize}
+}
+
+\frame
+{
+  \frametitle{A Limitation of Probability Measure: continued}
+
+   \begin{itemize}
+
+      
+       \item<1->\textbf{Proof: continued:}  Let $r_1, r_2 \in [0,1) \cap \mathbf{Q}$. For $r_1\neq r_2$, $H\oplus r_1$ and $H\oplus r_2$ are disjoint. If not, we can find $x\in [0,1]$ such that $x\in H\oplus r_1$ and $x\in H\oplus r_2$. Then there are $h_1\neq  h_2 \in H$ such that $x=h_1\oplus r_1=h_2\oplus r_2$. As a result, $x\sim h_1$ and  $x\sim h_2$, and we must accept that $h_1\sim h_2$. However, this contradicts the definition of $H$. 
+       
+      \item<2->It is also easy to check that $[0,1]=\cup_{r \in \mathbf{Q} \cap [0,1) } (H\oplus r)]$ since each element in $[0,1]$ must be equivalent to an element in $H$. 
+      
+      \item<3->Finally, by {\bf countable} additivity: $1=P((0,1])=P(\cup_{r \in \mathbf{Q} \cap [0,1] } (H\oplus r) )=\sum_{r \in \mathbf{Q} \cap [0,1) } P(H\oplus r)$. 
+      
+      That is: $1=\sum_{r \in \mathbf{Q} \cap [0,1) } P(H)$. 
+      
+      \item<4-> However, this is impossible! The sum must either be $0$ or $\infty$, but never 1. 
+             
+  \end{itemize}
+}
+
+\end{document}
