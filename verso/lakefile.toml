@@ -1,5 +1,5 @@
 name = "stat7200-slides"
-defaultTargets = ["chapter1-slides"]
+defaultTargets = ["chapter1-slides", "chapter2-slides"]
 
 [[require]]
 name = "verso-slides"
@@ -20,3 +20,13 @@ name = "Chapter1"
 [[lean_exe]]
 name = "chapter1-slides"
 root = "Main"
+
+[[lean_lib]]
+name = "Chapter2Proofs"
+
+[[lean_lib]]
+name = "Chapter2"
+
+[[lean_exe]]
+name = "chapter2-slides"
+root = "Main2"
