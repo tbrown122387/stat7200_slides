@@ -1,0 +1,22 @@
+name = "stat7200-slides"
+defaultTargets = ["chapter1-slides"]
+
+[[require]]
+name = "verso-slides"
+git = "https://github.com/leanprover/verso-slides.git"
+rev = "v4.37.0-rc2"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "6111d4cc08ee82f5ff37ea57ea1340cbbdfad446"
+
+[[lean_lib]]
+name = "Prop126"
+
+[[lean_lib]]
+name = "Chapter1"
+
+[[lean_exe]]
+name = "chapter1-slides"
+root = "Main"

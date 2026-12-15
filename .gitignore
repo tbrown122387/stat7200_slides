@@ -9,3 +9,11 @@
 *.toc
 *.Rhistory
 *.RData
+
+# VersoSlides generated output: keep index.html (the actual content) for
+# viewing/diffing without a full Lean/Lake build, but skip the vendored
+# reveal.js/KaTeX/highlight.js assets (identical every build, regenerate
+# with `lake exe <chapter>-slides` from verso/) and the internal doc index
+# (not referenced by index.html, pure build bookkeeping).
+*/verso_slides/lib/
+*/verso_slides/-verso-docs.json
