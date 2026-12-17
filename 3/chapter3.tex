@@ -84,21 +84,30 @@
    \begin{itemize}
 
     \item<1->  If $X$ and $Y$ are r.v.s., then $X+Y$ is still random variable as:
-              
-                  $\{X+Y\leq z\}=\bigcup_{r \in \mathbb{Q}} \{X\leq r\} \cap \{Y\leq z-r\} $
-                 
+
+                  $\{X+Y< z\}=\bigcup_{r \in \mathbb{Q}} \{X< r\} \cap \{Y< z-r\} $
+
     \item<3->  If $Z_1, Z_2, \ldots$ are r.v.s., and $\lim_{n\rightarrow \infty} Z_n(\omega)$ exists for every $\omega$ , then $Z=\lim_{n\rightarrow \infty} Z_n$ is also a random variable
-                                  
-\item<3->[-]  
+
+\item<3->[-]
 \begin{align*}
-\{Z\leq z\} &= \{ \limsup_{n} Z_n(\omega) \leq z\} \\
-&= \{ \lim_{n\to\infty} \sup_{k \ge n} Z_k(\omega) \leq z\} \\
-&= \cup_{n =1}^{\infty} \{  \sup_{k \ge n} Z_k(\omega) \leq z\} \\
-&= \cup_{n =1}^{\infty} \cap_{k=n}^{\infty} \{  Z_k(\omega) \leq z\}
+\{Z\leq z\} &= \bigcap_{m=1}^{\infty} \{Z < z+\tfrac{1}{m}\} \\
+&= \bigcap_{m=1}^{\infty} \{ \limsup_{n} Z_n(\omega) < z+\tfrac{1}{m}\} \\
+&= \bigcap_{m=1}^{\infty} \bigcup_{N =1}^{\infty} \bigcap_{n=N}^{\infty} \{  Z_n(\omega) < z+\tfrac{1}{m}\}
 \end{align*}
 
-% which is to say, if the limit of $Z_n$, $Z$, is smaller th  an $z$, then for any (first intersection) small number such as $1/m$, we can find a large number $N$ (first union), such that for all (second intersection) $n\geq N$, $Z_n\leq z+\frac{1}{m}$. 
-%                   
+\end{itemize}
+}
+
+\frame
+{
+  \frametitle{Proposition 3.1.5: continued}
+
+   \begin{itemize}
+
+\item<1-> That is: $Z\leq z$ iff for every tolerance $1/m$, eventually (for all $n$ past some $N$) $Z_n$ is within $1/m$ of being $\leq z$.
+
+\item<2-> The naive two-line version without the $\tfrac1m$ layer is not quite right: for a decreasing sequence $c_n\downarrow L$, ``$L\leq z$'' is not equivalent to ``$\exists n, c_n\leq z$'' in general --- e.g. $c_n = z+\tfrac1n \downarrow z$, where $L=z\leq z$ holds but no finite $c_n$ is $\leq z$.
 
 \end{itemize}
 }

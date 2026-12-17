@@ -46,15 +46,16 @@ theorem measurable_sq' {X : Ω → ℝ} (hX : Measurable X) : Measurable (fun ω
   have : (fun ω => (X ω) ^ 2) = fun ω => X ω * X ω := by ext ω; ring
   rw [this]; exact hX.mul hX
 
-/-- **The slide's displayed identity for `X + Y`**, corrected to strict inequality. The slide
-states `{X+Y≤z} = ⋃_{r∈ℚ} {X≤r} ∩ {Y≤z-r}`, but this is false at the boundary: if, say,
-`X(ω) = Y(ω) = z/2` with `z/2` irrational, then `X(ω)+Y(ω) = z` yet the only candidate `r` forced
-by `X(ω) ≤ r ≤ z - Y(ω) = z/2` is `r = z/2 ∉ ℚ`, so no rational witnesses the right-hand side
-even though the left-hand side holds. The ⊇ direction is unaffected (always true), only ⊆ fails,
+/-- **The slide's displayed identity for `X + Y`**, now stated with strict inequality
+(`3/chapter3.tex`, "Proposition 3.1.5 (continued)"). The original `≤` version
+(`{X+Y≤z} = ⋃_{r∈ℚ} {X≤r} ∩ {Y≤z-r}`) was false at the boundary: if, say, `X(ω) = Y(ω) = z/2`
+with `z/2` irrational, then `X(ω)+Y(ω) = z` yet the only candidate `r` forced by
+`X(ω) ≤ r ≤ z - Y(ω) = z/2` is `r = z/2 ∉ ℚ`, so no rational witnesses the right-hand side even
+though the left-hand side holds — the ⊇ direction was unaffected (always true), only ⊆ failed,
 and only for this measure-zero boundary case. Replacing `≤` by `<` throughout removes the gap:
-density of `ℚ` (`exists_rat_btwn`) now always finds a strict witness. We use this corrected,
-strict version together with `measurable_of_Iio` (the `Iio`-generated analogue of
-`measurable_of_Iic` used for the random variable definition above) to still conclude `X+Y` is
+density of `ℚ` (`exists_rat_btwn`) always finds a strict witness. We use this (now the slide's
+own) strict version together with `measurable_of_Iio` (the `Iio`-generated analogue of
+`measurable_of_Iic` used for the random variable definition above) to conclude `X+Y` is
 measurable, since `MeasurableSet` for both `Iic` and `Iio` families generate the same Borel
 σ-algebra. -/
 theorem preimage_Iio_add (X Y : Ω → ℝ) (z : ℝ) :
@@ -77,14 +78,15 @@ theorem measurable_add' {X Y : Ω → ℝ} (hX : Measurable X) (hY : Measurable 
   rw [preimage_Iio_add]
   exact MeasurableSet.iUnion fun r => (hX measurableSet_Iio).inter (hY measurableSet_Iio)
 
-/-- (e) A pointwise limit of random variables is a random variable. The slide's own displayed
-derivation (`{Z≤z} = ⋃ₙ ⋂_{k≥n} {Zₖ≤z}`) has a gap of exactly the same shape as the one just
-fixed above: for a *decreasing* sequence `cₙ := sup_{k≥n} Zₖ(ω) ↓ L`, `L ≤ z` is **not**
-equivalent to `∃n, cₙ ≤ z` in general (e.g. `cₙ = z + 1/n ↓ z`, where `L = z ≤ z` holds but no
-finite `cₙ` is `≤ z`). The tex file itself flags this with a now-commented-out remark about
-needing an `ε`/`N` argument. Rather than force the slide's imprecise displayed identity, we cite
-Mathlib's standard fact that a pointwise limit of measurable functions into a metrizable space is
-measurable. -/
+/-- (e) A pointwise limit of random variables is a random variable. The slide's displayed
+derivation now uses the fully rigorous `ε`-net identity
+`{Z≤z} = ⋂_m {Z < z+1/m} = ⋂_m ⋃_N ⋂_{n≥N} {Zₙ < z+1/m}` (fixed from an earlier, imprecise
+two-line version `⋃ₙ⋂_{k≥n}{Zₖ≤z}`, which had a gap of exactly the same shape as `X+Y`'s: for a
+*decreasing* sequence `cₙ := sup_{k≥n} Zₖ(ω) ↓ L`, `L ≤ z` is **not** equivalent to `∃n, cₙ ≤ z`
+in general — e.g. `cₙ = z + 1/n ↓ z`, where `L = z ≤ z` holds but no finite `cₙ` is `≤ z`). The
+corrected identity is equivalent to, but substantially more work to formalize than, Mathlib's
+standard fact that a pointwise limit of measurable functions into a metrizable space is
+measurable, which is what we cite instead. -/
 theorem measurable_limit' {Z : ℕ → Ω → ℝ} (hZ : ∀ n, Measurable (Z n)) {L : Ω → ℝ}
     (hL : ∀ ω, Tendsto (fun n => Z n ω) atTop (𝓝 (L ω))) : Measurable L :=
   measurable_of_tendsto_metrizable hZ (tendsto_pi_nhds.mpr hL)

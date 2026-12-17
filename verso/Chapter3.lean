@@ -58,17 +58,23 @@ vertical := true
 
 - If $`X` and $`Y` are r.v.s., then $`X+Y` is still a random variable, as:
 
-  $`\{X+Y\leq z\}=\bigcup_{r \in \mathbb{Q}} \{X\leq r\} \cap \{Y\leq z-r\}`
+  $`\{X+Y< z\}=\bigcup_{r \in \mathbb{Q}} \{X< r\} \cap \{Y< z-r\}`
 
 ## Proposition 3.1.5 (continued)
 
 - If $`Z_1, Z_2, \ldots` are r.v.s., and $`\lim_{n\rightarrow \infty} Z_n(\omega)` exists for every $`\omega`, then $`Z=\lim_{n\rightarrow \infty} Z_n` is also a random variable:
 
-$$`\{Z\leq z\} = \{ \limsup_{n} Z_n(\omega) \leq z\} = \{ \lim_{n\to\infty} \sup_{k \ge n} Z_k(\omega) \leq z\}`
+$$`\{Z\leq z\} = \bigcap_{m=1}^{\infty} \{Z < z+\tfrac{1}{m}\} = \bigcap_{m=1}^{\infty} \{ \limsup_{n} Z_n(\omega) < z+\tfrac{1}{m}\}`
 
-$$`= \cup_{n =1}^{\infty} \{ \sup_{k \ge n} Z_k(\omega) \leq z\} = \cup_{n =1}^{\infty} \cap_{k=n}^{\infty} \{ Z_k(\omega) \leq z\}`
+$$`= \bigcap_{m=1}^{\infty} \bigcup_{N =1}^{\infty} \bigcap_{n=N}^{\infty} \{ Z_n(\omega) < z+\tfrac{1}{m}\}`
 
-- *Formalization note.* This displayed chain has a subtle gap at the boundary (the same shape of gap fixed for `X+Y` above): for a decreasing sequence $`c_n \downarrow L`, "$`L\le z`" is *not* equivalent to "$`\exists n, c_n\le z`" in general. The Lean development cites Mathlib's standard pointwise-limit-of-measurable-functions fact instead of forcing this identity.
+## Proposition 3.1.5 (continued)
+
+- That is: $`Z\leq z` iff for every tolerance $`1/m`, eventually (for all $`n` past some $`N`) $`Z_n` is within $`1/m` of being $`\leq z`.
+
+- The naive two-line version without the $`\tfrac1m` layer is not quite right: for a decreasing sequence $`c_n\downarrow L`, "$`L\leq z`" is *not* equivalent to "$`\exists n, c_n\leq z`" in general — e.g. $`c_n = z+\tfrac1n \downarrow z`, where $`L=z\leq z` holds but no finite $`c_n` is $`\leq z`.
+
+- *Formalization note.* Both identities above now match what the Lean proof needs exactly in spirit — `X+Y`'s strict version is formalized directly (`preimage_Iio_add`), while `Z`'s triple-nested $`\varepsilon`-net identity is equivalent to, but more work to formalize than, Mathlib's general pointwise-limit-of-measurable-functions fact, which is what the Lean development cites instead.
 
 # Independence: Definition
 %%%
@@ -230,7 +236,11 @@ vertical := true
 
 - Going back to the infinite coin tossing example, let $`H_n` be the event that the $`n`th toss comes up "Heads," with $`\BP(H_n)=p>0`. As these events are independent and $`\sum_n \BP(H_n)=\infty`, $`\BP(\limsup_n H_n)=1`. That is, if you toss a coin infinitely many times with a nonzero chance of heads, then with probability $`1` you see infinitely many heads.
 
+## Borel-Cantelli Lemma: Example
+
 - Another example: define $`B_n : H_n \cap \cdots \cap H_{n+999}`. Although $`\sum_n \BP(B_n)=\infty`, the Borel-Cantelli lemma is not *directly* applicable, as $`\{B_n\}` are not independent.
+
+## Borel-Cantelli Lemma: Example
 
 - However, we can focus on a subsequence: $`\{B_{k_n}\}`, where $`k_n=1+(n-1)\cdot 1000`. $`\{B_{k_n}\}` is a sequence of independent events, and we can use the Borel-Cantelli lemma to show that $`B_{k_n}` occurs infinitely often, so $`B_n` must occur infinitely often as well.
 
