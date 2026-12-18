@@ -1,0 +1,9 @@
+:root {
+  --r-block-margin: 10px;
+  --r-heading-margin: 0 0 10px 0;
+}
+
+.reveal .slide-number {
+  font-size: 22px;
+  padding: 8px 10px;
+}
