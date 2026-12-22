@@ -32,30 +32,38 @@
 
 \section[Outline]{}
 \frame{\tableofcontents
+\textbf{Textbook Sections Covered:} ``A First Look at Rigorous Probability Theory" (Jeffrey Rosenthal) Sections 5.1--5.4
+}
+\frame{\tableofcontents
 ``A First Look at Rigorous Probability Theory" (Jeffrey Rosenthal) Sections 5.1--5.4
 }
 
-\subsection{Probability Inequalities}
-
+\subsection{Markov's Inequality}
 \frame
 {
-  \frametitle{Markov and Chebychev's Inequalities}
+  \frametitle{Markov's Inequality}
+  \begin{itemize}
+    \item<1->[]
+    \begin{Theorem}[Markov's Inequality] For a non-negative random variable $X$, if $\alpha > 0$, then $\BP(X \geq \alpha) \leq \BE(X) / \alpha$. 
+    \end{Theorem}
+    \item<2-> \textbf{Proof} Let $A = \{\omega: X(\omega) \geq \alpha \}$. Then we have $X \geq \alpha \BI_{A}$. By the order-preserving property of expectation, Markov's inequality follows immediately. 
+    \item<3-> Despite its simplicity, Markov's inequality can be quite useful in practice. For example, applying it to $f(X) = (X - \BE(X))^2$ gives us Chebychev's inequality:
+    \item<4->[] 
+    \begin{Corollary}[Chebychev's Inequality] For any random variable $Y$ with finite variance, for $\alpha \geq 0$, we have $\BP(|Y - \mu_Y| \geq \alpha) \leq \BV(Y) / \alpha^2$. 
+    \end{Corollary}
+  \end{itemize}
+}
 
-   \begin{itemize}
-       \item<1->[]
-   \begin{Theorem}[Markov's Inequality] For non-negative random variable $X$, if $\alpha>0$, then $\BP(X\geq \alpha)\leq \BE(X)/\alpha$. 
-   \end{Theorem}
-
-\item<2-> \textbf{Proof} Let $A=\{\omega: X(\omega)\geq \alpha \}$, then we have $X\geq \alpha \BI_{A}$. By the order-preserving property of expectation,  Markov' inequality follows immediately. 
-
-\item<3-> Despite its simplicity, Markov's inequality can be quite useful in practice. For example, applying it to $f(X)=(X-\BE(X))^2$ gives us Chebychev's inequality:
-
-\item<4->[] 
-   \begin{Corollary}[Chebychev's Inequalities] For any random variable $Y$ with finite variance, for $\alpha\geq 0$, we have $\BP(|Y-\mu_Y|\geq \alpha)\leq \BV(Y)/\alpha^2$. 
-   \end{Corollary}
-
-         
-\end{itemize}
+\subsection{Chebyshev's Inequality}
+\frame
+{
+  \frametitle{Chebyshev's Inequality}
+  \begin{itemize}
+    \item<1->[]
+    \begin{Theorem}[Chebychev's Inequality] For any random variable $Y$ with finite variance, for $\alpha \geq 0$, we have $\BP(|Y - \mu_Y| \geq \alpha) \leq \BV(Y) / \alpha^2$. 
+    \end{Theorem}
+    \item<2-> \textbf{Proof} Let $A = \{\omega: |Y(\omega) - \mu_Y| \geq \alpha \}$. Then we have $|Y - \mu_Y| \geq \alpha \BI_{A}$. By the order-preserving property of expectation, Chebychev's inequality follows immediately. 
+  \end{itemize}
 }
 
 \frame
